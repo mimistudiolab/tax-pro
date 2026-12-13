@@ -349,9 +349,11 @@
   function renderVerdict(res, pres) {
     var pot = pres.totalSaving;
     $('#res-saving-amount').textContent = pot > 0 ? won(pot) : '0원';
+    var pickedCount = pres.items.filter(function (i) {
+      return (i.type === 'deposit' || i.type === 'move') ? rxChoice[i.id] !== false : !!rxChoice[i.id];
+    }).length;
     $('#res-saving-note').textContent = pot > 0
-      ? '연금·기부·카드 문턱 등 지금 실행할 수 있는 처방 ' + pres.items.filter(function (i) {
-        return i.type === 'deposit' || i.type === 'move'; }).length + '건을 모두 실행했을 때 줄어드는 세금입니다.'
+      ? '지금 체크한 처방 ' + pickedCount + '건을 실행했을 때 줄어드는 세금입니다.'
       : '지금 입력값에서는 추가로 채울 공제가 없습니다. 한도를 모두 채웠습니다.';
     var base = Math.max(res.determined, pot, 1);
     $('#res-saving-bar').style.width = Math.min(100, Math.round(pot / base * 100)) + '%';
@@ -830,10 +832,8 @@
       '<tr><td>5월 예상 추가납부</td><td class="r">' + $('#kpi-side').textContent + '</td></tr>' +
       '<tr><td>건강보험 위험도</td><td class="r">' + $('#gauge-label').textContent + '</td></tr></table>';
     html += '<h3 class="pr-h">2. 공제 내역</h3>' + $('#res-deductions').innerHTML;
-    html += '<div class="page-break"></div>';
     html += '<h3 class="pr-h">3. 맞춤 절세 처방전</h3>' + ($('#res-plan').innerHTML || '');
     html += '<h3 class="pr-h">4. 5월 종합소득세·신고 전략</h3>' + ($('#res-njob').innerHTML || '');
-    html += '<div class="page-break"></div>';
     html += '<h3 class="pr-h">5. 부부 배분 비교</h3>' + ($('#res-couple').innerHTML || '');
     html += '<h3 class="pr-h">6. 건강보험 리스크</h3>' + tableOf($('#res-health').innerHTML);
     if (diag && diag.missed.length) {
