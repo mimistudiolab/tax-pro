@@ -381,9 +381,12 @@
     $('#kpi-potential').textContent = diag.potential > 0 ? won(diag.potential) : '0원';
     $('#kpi-missed').textContent = diag.missedCount + '건';
     var njob = njobResult(res);
-    $('#kpi-side').textContent = njob ? won(Math.max(0, njob.settle)) : '–';
+    $('#kpi-side').textContent = njob ? (njob.settle < 0 ? '환급 ' + won(-njob.settle) : won(njob.settle)) : '–';
+    $('#kpi-side').className = 'num ' + (njob && njob.settle < 0 ? 'up' : 'down');
     $('#kpi-side-sub').textContent = njob
-      ? '5월 종합소득세 기준 · 기납부 ' + won(njob.prepaid) + ' 차감'
+      ? (njob.settle < 0
+        ? '원천징수로 더 낸 세금을 5월에 돌려받습니다 · 기납부 ' + won(njob.prepaid)
+        : '5월 종합소득세 기준 · 기납부 ' + won(njob.prepaid) + ' 차감')
       : '부업 소득이 없으면 발생하지 않습니다';
   }
 
@@ -563,14 +566,15 @@
     if (state.sideType === 'other') {
       var oi = otherIncomeResult();
       var njobO = njobResult(res);
-      var htmlO = '<p class="sc-lead">강연·원고료 <b>' + won(state.sideRevenue) + '</b>는 필요경비 60%를 인정받아 소득금액 <b>' + won(oi.income) +
-        '</b>으로 계산됩니다. 원천징수 ' + won(oi.withheld) + '(22%)는 5월에 차감됩니다.</p>';
+      var htmlO = '<p class="sc-lead">강연·원고료 <b>' + won(state.sideRevenue) + '</b>은 필요경비 60%를 인정받아 소득금액 <b>' + won(oi.income) +
+        '</b>으로 계산됩니다. 원천징수 ' + won(oi.withheld) + '(22%)은 5월에 차감됩니다.</p>';
       htmlO += '<table class="table sc-table"><tr><th>구분</th><th class="r">금액</th></tr>' +
         '<tr><td>수입금액</td><td class="r">' + won(oi.revenue) + '</td></tr>' +
         '<tr><td>필요경비 60%</td><td class="r">− ' + won(oi.expense) + '</td></tr>' +
         '<tr class="total"><td>기타소득금액</td><td class="r">' + won(oi.income) + '</td></tr>' +
         '<tr><td>원천징수 22%</td><td class="r">− ' + won(oi.withheld) + '</td></tr>' +
-        '<tr class="total"><td>5월 추가납부</td><td class="r">' + won(njobO ? Math.max(0, njobO.settle) : 0) + '</td></tr></table>';
+        '<tr class="total"><td>' + (njobO && njobO.settle < 0 ? '5월 예상 환급' : '5월 추가납부') + '</td><td class="r">' +
+        (njobO && njobO.settle < 0 ? '<span style="color:var(--emerald)">' + won(-njobO.settle) + '</span>' : won(njobO ? Math.max(0, njobO.settle) : 0)) + '</td></tr></table>';
       htmlO += '<p class="rx-note" style="margin-top:10px;">' + (oi.separate
         ? '소득금액이 300만 원 이하라 <b>분리과세</b>를 선택할 수 있습니다. 종합소득에 합산하지 않아 근로소득 세율이 올라가지 않습니다.'
         : '소득금액이 300만 원을 넘어 종합소득에 합산됩니다. 다른 부업 소득과 합쳐 5월에 신고해야 합니다.') +
