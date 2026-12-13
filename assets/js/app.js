@@ -658,7 +658,7 @@
 
     var band = $('#res-health-band');
     var assess = h ? h.otherIncome : 0;
-    var pct = Math.max(0, Math.min(100, assess / 20000000 * 100));
+    var pct = Math.max(0, Math.min(100, assess / 25000000 * 100));
     band.innerHTML = '<div class="hb-track"><span class="hb-safe"></span><span class="hb-warn"></span><span class="hb-danger"></span></div>' +
       '<span class="hb-marker" style="left:' + pct + '%"></span>' +
       '<div class="hb-labels"><span>0</span><span>1,500만 주의</span><span>2,000만 탈락</span></div>';
