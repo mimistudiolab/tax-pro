@@ -759,8 +759,225 @@
     return plan;
   }
 
+  /* ================================================================
+   * 20. 맞춤 절세 처방전 (추가 납입·지출 이동·배분)
+   *   각 항목의 절세액은 같은 엔진으로 '넣기 전/후 결정세액'을 계산해 구한다.
+   * ==============================================================*/
+  function fmtNum(v) {
+    var s = String(r0(v));
+    return s.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  }
+  function cloneInput(o) { return JSON.parse(JSON.stringify(o || {})); }
+
+  /* 연금저축 600만 → IRP 300만 순서로 채우는 분배 */
+  function pensionSplit(input, amount) {
+    var curP = Math.min(p(input.pensionSaving), RULES.pension.pensionCap);
+    var curI = Math.min(p(input.irp), Math.max(0, RULES.pension.totalCap - curP));
+    var amountLeft = p(amount);
+    var addP = Math.min(amountLeft, Math.max(0, RULES.pension.pensionCap - curP));
+    var addI = Math.min(amountLeft - addP, Math.max(0, RULES.pension.totalCap - curP - curI - addP));
+    return { addP: addP, addI: addI, pensionSaving: curP + addP, irp: curI + addI };
+  }
+
+  function buildPrescription(input) {
+    input = input || {};
+    var base = computeYearEnd(input);
+    var d = base.detail;
+    var items = [];
+    function add(item) {
+      item.type = item.type || 'deposit';
+      item.saving = r0(item.saving || 0);
+      items.push(item);
+    }
+    function delta(alt) { return Math.max(0, base.determined - computeYearEnd(alt).determined); }
+
+    /* 1) 연금계좌 */
+    if (d.pensionAcc.remaining > 0) {
+      var room = d.pensionAcc.remaining;
+      var sp = pensionSplit(input, room);
+      var altP = cloneInput(input);
+      altP.pensionSaving = sp.pensionSaving; altP.irp = sp.irp;
+      var saveP = delta(altP);
+      add({ id: 'pension', cat: '연금·노후', priority: 1, badge: '세액공제 ' + (d.pensionAcc.rate * 100) + '%',
+        title: '연금계좌 ' + fmtNum(room) + '원 추가 납입', amount: room, saving: saveP, burden: room - saveP,
+        deadline: '12월 31일 입금분까지', deadlineDate: YEAR + '-12-31',
+        action: [sp.addP > 0 ? '연금저축 ' + fmtNum(sp.addP) + '원' : '',
+          sp.addI > 0 ? 'IRP ' + fmtNum(sp.addI) + '원' : ''].filter(Boolean).join(' + ') + ' 입금',
+        where: '연금저축펀드·IRP 계좌 이체',
+        note: '납입액은 내 계좌에 그대로 남고 세금만 줄어듭니다. 12월 31일 입금분까지 2026년 귀속으로 인정됩니다.' });
+    } else {
+      add({ id: 'isa', cat: '연금·노후', priority: 9, badge: '비과세 계좌',
+        title: '남는 돈은 ISA로 자리 옮기기', amount: 0, saving: 0, burden: 0,
+        deadline: '상시', deadlineDate: '', type: 'info',
+        action: '연금계좌 한도를 다 채웠다면 ISA로 운용', where: '증권사 ISA 계좌',
+        note: 'ISA는 세액공제 대상이 아닙니다. 대신 비과세 한도(일반 200만·서민형 400만 원)와 손익통산으로 세금을 줄이고, 만기 자금을 연금계좌로 옮기면 과세이연이 이어집니다.' });
+    }
+
+    /* 2) 고향사랑기부 */
+    var ht = p(input.hometownDonation);
+    if (ht < 100000) {
+      var addHt = 100000 - ht;
+      var altH = cloneInput(input); altH.hometownDonation = ht + addHt;
+      var saveH = delta(altH);
+      add({ id: 'hometown', cat: '기부', priority: 2, badge: '전액 회수',
+        title: '고향사랑기부 ' + fmtNum(addHt) + '원', amount: addHt, saving: saveH, burden: addHt - saveH,
+        deadline: '12월 31일', deadlineDate: YEAR + '-12-31',
+        action: '10만 원까지 세액공제로 전액 회수 (지방소득세 포함)', where: '위택스 · 고향사랑e음',
+        note: '답례품은 별도로 받습니다. 10만~20만 원 구간은 40%(지방세 포함 44%)가 공제됩니다.' });
+    }
+
+    /* 3) 보장성보험 */
+    var insRoom = Math.max(0, RULES.insurance.cap - p(input.insurancePremium));
+    if (insRoom > 0) {
+      var altI = cloneInput(input); altI.insurancePremium = p(input.insurancePremium) + insRoom;
+      var saveI = delta(altI);
+      add({ id: 'insurance', cat: '보험', priority: 5, badge: '세액공제 12%', type: 'optional',
+        title: '보장성보험료 ' + fmtNum(insRoom) + '원 여력', amount: insRoom, saving: saveI, burden: insRoom - saveI,
+        deadline: '12월 31일', deadlineDate: YEAR + '-12-31',
+        action: '연 100만 원 한도까지 남은 금액 납입', where: '보험사 자동이체',
+        note: '세금 때문에 보험을 새로 들지는 마세요. 이미 낼 보장성보험료가 남아 있을 때 12월에 몰아 내는 것이 유리합니다. 저축성·만기환급형은 공제되지 않습니다.' });
+    }
+
+    /* 4) 부양가족 기본공제 */
+    var altD = cloneInput(input); altD.dependents = p(input.dependents) + 1;
+    var saveD = delta(altD);
+    add({ id: 'dependents', cat: '가족·배분', priority: 3, badge: '기본공제 150만', type: 'claim',
+      title: '부양가족 1명당 기본공제 150만 원', amount: RULES.personalDeduction, saving: saveD, burden: 0,
+      deadline: '1월 회사 제출 전', deadlineDate: (YEAR + 1) + '-01-20',
+      action: '부모·자녀·형제 중 실제로 부양하는 가족을 기본공제에 넣기', where: '회사 연말정산 제출 서류',
+      note: '연 소득 100만 원(총급여 500만 원) 이하 등 요건을 채워야 합니다. 부부라면 한계세율이 높은 쪽에서 공제받을 때 절세가 커집니다.' });
+
+    /* 5) 카드 문턱 — 총사용액을 늘려야 넘는다(결제 수단 이동만으로는 안 됨) */
+    var card = d.card;
+    if (card.totalSpend > 0 && card.remainingToThreshold > 0) {
+      var need = card.remainingToThreshold;
+      var altC = cloneInput(input);
+      altC.card = Object.assign({}, input.card, { check: p((input.card || {}).check) + need });
+      var saveC = delta(altC);
+      add({ id: 'cardThreshold', cat: '카드·지출', priority: 6, badge: '문턱 미달', type: 'info',
+        title: '카드 문턱 ' + fmtNum(need) + '원 남음', amount: need, saving: saveC, burden: 0,
+        deadline: '12월 31일', deadlineDate: YEAR + '-12-31',
+        action: '어차피 낼 결제(내년 1월 관리비·보험료)를 12월로 당길 수 있는지 확인', where: '체크카드 · 현금영수증',
+        note: '총급여 25%(' + fmtNum(card.threshold) + '원)를 넘긴 금액부터 공제가 시작됩니다. 문턱을 넘기려면 최소 ' +
+          fmtNum(need) + '원을 더 써야 하고, 그 금액까지는 공제가 0입니다. 세금 때문에 지출을 늘리는 것은 손해이므로, 어차피 낼 돈의 시점을 당길 수 있을 때만 검토하세요.' });
+    }
+
+    /* 6) 의료비 문턱 */
+    if (d.medical.general > 0 && d.medical.generalElig === 0) {
+      var medGap = Math.max(0, d.medical.threshold - d.medical.general);
+      add({ id: 'medicalThreshold', cat: '의료비', priority: 6, badge: '문턱 미달', type: 'info',
+        title: '의료비 3% 문턱 ' + fmtNum(medGap) + '원 부족', amount: medGap, saving: 0, burden: 0,
+        deadline: '12월 31일', deadlineDate: YEAR + '-12-31',
+        action: '연말까지 예정된 병원·약국·안경 지출을 12월에 결제', where: '병원 · 약국',
+        note: '문턱을 넘긴 금액의 15%가 세액공제됩니다. 본인·65세 이상·6세 이하·장애인 의료비는 문턱 없이 먼저 공제되니 항목을 나눠 입력하세요.' });
+    }
+
+    /* 7) 월세 요건 */
+    if (p(input.rentMonthly) > 0 && d.rent.credit === 0) {
+      add({ id: 'rentRequirement', cat: '주거', priority: 4, badge: '요건 확인', type: 'claim',
+        title: '월세 세액공제 요건 점검', amount: 0, saving: 0, burden: 0,
+        deadline: '1월 회사 제출 전', deadlineDate: (YEAR + 1) + '-01-20',
+        action: '무주택 세대주 · 전입신고 · 계약자 명의 · 총급여 8,000만 원 이하 확인', where: '주민센터 · 홈택스',
+        note: (d.rent.reason || '요건을 채우면 연 최대 1,000만 원의 15~17%를 돌려받습니다.') + ' 부부가 각자 월세를 내면 합산 1,000만 원 한도 안에서 나눠 공제받을 수 있습니다.' });
+    }
+
+    /* 8) 교육비 여력 */
+    var eduCap = RULES.education.childSchoolCap * Math.max(1, (input.children || []).length);
+    if (p(input.educationChild) > 0 && p(input.educationChild) < eduCap) {
+      var eduRoom = eduCap - p(input.educationChild);
+      var altE = cloneInput(input); altE.educationChild = p(input.educationChild) + eduRoom;
+      var saveE = delta(altE);
+      add({ id: 'education', cat: '교육', priority: 7, badge: '세액공제 15%', type: 'optional',
+        title: '교육비 ' + fmtNum(eduRoom) + '원 여력', amount: eduRoom, saving: saveE, burden: eduRoom - saveE,
+        deadline: '12월 31일', deadlineDate: YEAR + '-12-31',
+        action: '자녀 1인 300만 원 한도까지 남은 학원·급식·교재비 납입', where: '학교 · 학원',
+        note: '2026년 지출분부터 만 9세 미만·초2 이하 자녀의 예체능 학원비·체육시설 수강료도 포함됩니다.' });
+    }
+
+    /* 9) 지정기부금 여력 */
+    if (p(input.designatedDonation) > 0) {
+      var donLimit = r0(earnedIncome(p(input.grossSalary)) * RULES.donation.designatedLimitRate);
+      var donRoom = Math.max(0, donLimit - p(input.designatedDonation));
+      if (donRoom > 0) {
+        var altDon = cloneInput(input); altDon.designatedDonation = p(input.designatedDonation) + donRoom;
+        var saveDon = delta(altDon);
+        add({ id: 'donation', cat: '기부', priority: 8, badge: '세액공제 15%', type: 'optional',
+          title: '지정기부금 ' + fmtNum(donRoom) + '원 여력', amount: donRoom, saving: saveDon, burden: donRoom - saveDon,
+          deadline: '12월 31일', deadlineDate: YEAR + '-12-31',
+          action: '소득금액 30% 한도까지 남은 금액 기부', where: '후원단체 · 사회복지공동모금회',
+          note: '1,000만 원 초과분은 30% 공제가 적용됩니다. 기부금영수증을 꼭 받아 두세요.' });
+      }
+    }
+
+    items.sort(function (a, b) { return b.saving - a.saving || a.priority - b.priority; });
+    var deposits = items.filter(function (i) { return i.type === 'deposit' && i.amount > 0; });
+    var totalSaving = items.filter(function (i) { return i.type === 'deposit' || i.type === 'move'; })
+      .reduce(function (s, i) { return s + i.saving; }, 0);
+    var totalAmount = deposits.reduce(function (s, i) { return s + i.amount; }, 0);
+    return {
+      base: base, items: items, totalSaving: totalSaving, totalAmount: totalAmount,
+      totalBurden: totalAmount - deposits.reduce(function (s, i) { return s + i.saving; }, 0),
+      urgent: items.filter(function (i) {
+        return i.deadlineDate === YEAR + '-12-31' && i.saving > 0 &&
+          (i.type === 'deposit' || i.type === 'move');
+      }).slice(0, 3), gapToZero: Math.max(0, base.determined - totalSaving)
+    };
+  }
+
+  /* ================================================================
+   * 21. N잡러 신고 시나리오 (경비율 3종 비교)
+   * ==============================================================*/
+  function njobCompare(o) {
+    o = o || {};
+    var revenue = p(o.revenue);
+    var biz = businessIncome({
+      revenue: revenue, expense: o.expense, simpleRate: o.simpleRate,
+      standardRate: o.standardRate, keyExpense: o.keyExpense
+    });
+    var keys = ['simple', 'standard'].concat(p(o.expense) > 0 ? ['ledger'] : []);
+    var rows = [];
+    for (var i = 0; i < biz.options.length; i++) {
+      var opt = biz.options[i];
+      if (keys.indexOf(opt.key) < 0) continue;
+      var st = njobSettlement({
+        gross: o.gross, businessIncome: opt.income, deductions: o.deductions,
+        credits: o.credits, prepaid: o.prepaid, withheldBiz: o.withheldBiz
+      });
+      if (o.otherCredits != null) {
+        var gEarned = earnedIncome(p(o.gross));
+        var tBase = Math.max(0, gEarned + r0(opt.income) - p(o.deductions));
+        var cTax = progressiveTax(tBase);
+        var credits = p(o.otherCredits) + earnedIncomeTaxCredit(cTax, p(o.gross));
+        st = {
+          calcTax: cTax, determined: Math.max(0, cTax - credits),
+          prepaid: p(o.prepaid) + p(o.withheldBiz), settle: Math.max(0, cTax - credits) - (p(o.prepaid) + p(o.withheldBiz)),
+          marginalRate: marginalRate(tBase)
+        };
+      }
+      rows.push({
+        key: opt.key, label: opt.label, income: r0(opt.income), capped: !!opt.capped,
+        calcTax: st.calcTax, determined: st.determined, settle: st.settle,
+        effectiveRate: opt.income > 0 ? st.marginalRate : 0
+      });
+    }
+    rows.sort(function (a, b) { return a.settle - b.settle; });
+    return { rows: rows, best: rows[0] || null, worst: rows[rows.length - 1] || null,
+      spread: rows.length ? rows[rows.length - 1].settle - rows[0].settle : 0, revenue: revenue };
+  }
+
+  /* 부업 소득을 배우자 명의로 돌릴 때의 절세 추정 (한계세율 차이 기준) */
+  function spouseSpreadSaving(o) {
+    o = o || {};
+    var income = p(o.businessIncome);
+    var mine = n(o.myRate), spouse = n(o.spouseRate);
+    var diff = Math.max(0, mine - spouse);
+    return { income: income, rateGap: diff, saving: r0(income * diff * 1.1) };
+  }
+
   return {
     YEAR: YEAR, RULES: RULES, r0: r0,
+    buildPrescription: buildPrescription, pensionSplit: pensionSplit,
+    njobCompare: njobCompare, spouseSpreadSaving: spouseSpreadSaving,
     earnedIncomeDeduction: earnedIncomeDeduction, earnedIncome: earnedIncome,
     progressiveTax: progressiveTax, marginalRate: marginalRate,
     earnedIncomeTaxCredit: earnedIncomeTaxCredit,

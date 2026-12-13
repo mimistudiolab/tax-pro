@@ -189,6 +189,59 @@
     eq('부부 최적해 존재', couple.options.length, 4);
     eq('부부 최적해 절감액 >= 0', couple.saving >= 0, true);
 
+    /* ---------- [18b] 맞춤 절세 처방전 (2026-12-13 고도화) ---------- */
+    var sp1 = TE.pensionSplit({ pensionSaving: 3000000, irp: 0 }, 6000000);
+    eq('연금 분배 연금저축 3,000,000', sp1.addP, 3000000);
+    eq('연금 분배 IRP 3,000,000', sp1.addI, 3000000);
+    eq('연금 분배 합계 9,000,000', sp1.pensionSaving + sp1.irp, 9000000);
+    var sp2 = TE.pensionSplit({ pensionSaving: 7000000, irp: 0 }, 3000000);
+    eq('연금저축 600만 초과 → 연금저축 추가 0', sp2.addP, 0);
+    eq('연금저축 600만 초과 → IRP 3,000,000', sp2.addI, 3000000);
+    var sp3 = TE.pensionSplit({ pensionSaving: 6000000, irp: 3000000 }, 1000000);
+    eq('연금계좌 한도 소진 → 추가 0', sp3.addP + sp3.addI, 0);
+
+    var presA = TE.buildPrescription({ grossSalary: 50000000, dependents: 0 });
+    eq('처방 전체 절세 1,220,000', presA.totalSaving, 1220000);
+    eq('처방 납입 합계 9,100,000', presA.totalAmount, 9100000);
+    eq('처방 실질 부담 7,880,000', presA.totalBurden, 7880000);
+    var presPension = presA.items.filter(function (i) { return i.id === 'pension'; })[0];
+    eq('처방 연금 절세 1,220,000 (표준공제 대체 반영)', presPension.saving, 1220000);
+    var presDep = presA.items.filter(function (i) { return i.id === 'dependents'; })[0];
+    eq('처방 부양가족 150만의 15% 225,000', presDep.saving, 225000);
+
+    var presCard = TE.buildPrescription({ grossSalary: 50000000, dependents: 0,
+      card: { credit: 10000000, check: 0, cash: 0, market: 0, transit: 0, culture: 0 } })
+      .items.filter(function (i) { return i.id === 'cardThreshold'; })[0];
+    eq('카드 문턱 필요액 2,500,000', presCard.amount, 2500000);
+    eq('카드 문턱만 넘기면 공제 0', presCard.saving, 0);
+    eq('카드 문턱은 처방 합계에서 제외', presCard.type, 'info');
+
+    var presSample = TE.buildPrescription({
+      grossSalary: 62000000, dependents: 2, prepaidTax: 1020000,
+      card: { credit: 12000000, check: 6000000, cash: 1500000, market: 1200000, transit: 900000, culture: 600000 },
+      medical: { total: 5900000, reimbursed: 420000 }, rentMonthly: 550000, rentMonths: 12,
+      pensionSaving: 3000000, insurancePremium: 800000, educationChild: 1200000,
+      children: [{ birthYear: 2014 }, { birthYear: 2018 }]
+    });
+    eq('예시 처방 절세 820,000', presSample.totalSaving, 820000);
+
+    /* ---------- [18c] N잡러 신고 시나리오 ---------- */
+    var ncBase = { gross: 62000000, revenue: 24000000, simpleRate: 0.641, standardRate: 0.174,
+      keyExpense: 2000000, deductions: 16420000, credits: 2775000, prepaid: 1020000, withheldBiz: 792000 };
+    var nc = TE.njobCompare(ncBase);
+    eq('단순경비율 5월 추가납부 354,900', nc.rows[0].settle, 354900);
+    eq('기준경비율 5월 추가납부 1,785,960', nc.rows[1].settle, 1785960);
+    eq('경비율 최적·최악 차이 1,431,060', nc.spread, 1431060);
+    eq('최적 신고 방식 단순경비율', nc.best.key, 'simple');
+    eq('단순경비율 소득금액 8,616,000', nc.rows[0].income, 8616000);
+    var nc2 = TE.njobCompare({ gross: 62000000, revenue: 24000000, simpleRate: 0.641,
+      standardRate: 0.174, keyExpense: 2000000, deductions: 16420000, otherCredits: 2115000,
+      prepaid: 1020000, withheldBiz: 792000 });
+    eq('근로소득세액공제 재계산 경로도 354,900', nc2.rows[0].settle, 354900);
+    var ss = TE.spouseSpreadSaving({ businessIncome: 16800000, myRate: 0.24, spouseRate: 0.15 });
+    eq('배우자 분산 절세 추정 1,663,200', ss.saving, 1663200);
+    eq('배우자 분산 세율차 9%p', Math.round(ss.rateGap * 100), 9);
+
     /* ---------- [19] 파이썬 기준값 대조 ---------- */
     var v, x;
     for (v = 0; v < V.earned.length; v++) {

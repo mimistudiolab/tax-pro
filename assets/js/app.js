@@ -22,6 +22,8 @@
   var unlocked = false;
   var lastResult = null;
   var lastDiag = null;
+  var lastPres = null;
+  var rxChoice = {};
 
   var TRADES = {
     service: { label: '서비스업', simple: 0.641, standard: 0.174 },
@@ -29,6 +31,13 @@
     food: { label: '음식점업', simple: 0.791, standard: 0.204 },
     construction: { label: '건설업', simple: 0.743, standard: 0.182 }
   };
+  var REVENUE_BANDS = [
+    { to: 3000000, label: '300만 원 이하', text: '기타소득은 300만 원까지 분리과세(22%)로 종합소득 합산을 피할 수 있습니다. 강연·원고료가 여기라면 신고 부담이 가장 적습니다.' },
+    { to: 10000000, label: '300~1,000만 원', text: '단순경비율(업종별 64~82%)로 경비를 인정받는 편이 유리합니다. 3.3% 원천징수는 5월 정산에서 차감됩니다.' },
+    { to: 20000000, label: '1,000~2,000만 원', text: '기준경비율과 단순경비율을 반드시 비교해야 합니다. 이 구간부터는 홈택스 장부 기록을 시작하세요.' },
+    { to: 50000000, label: '2,000~5,000만 원', text: '건강보험 피부양자 자격이 흔들리는 구간입니다. 소득 시기 분산과 경비 증빙을 함께 준비하세요.' },
+    { to: Infinity, label: '5,000만 원 이상', text: '간편장부·복식부기 기장이 사실상 필요합니다. 세무사 상담과 성실신고 대상 여부를 함께 확인하세요.' }
+  ];
 
   /* ------------------------------------------------------------- helpers */
   function $(sel, ctx) { return (ctx || document).querySelector(sel); }
@@ -59,7 +68,12 @@
     t.textContent = msg;
     t.classList.add('show');
     clearTimeout(t._tm);
-    t._tm = setTimeout(function () { t.classList.remove('show'); }, 2600);
+    t._tm = setTimeout(function () { t.classList.remove('show'); }, 2800);
+  }
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
+    });
   }
 
   /* -------------------------------------------------------------- 입력값 */
@@ -144,12 +158,30 @@
 
   function healthResult() {
     if (state.sideType === 'none' || !state.sideRevenue) return null;
-    var other = sideIncomeTotal() + (otherIncomeResult() ? 0 : 0);
+    var other = sideIncomeTotal();
     return TE.healthInsuranceRisk({
       otherIncome: other,
       householdIncome: other,
       isDependent: state.isDependent
     });
+  }
+
+  function spouseComputed() {
+    if (!state.couple.grossSalary) return null;
+    return TE.computeYearEnd({
+      grossSalary: state.couple.grossSalary,
+      dependents: state.couple.dependents,
+      card: { credit: state.couple.card.credit, check: state.couple.card.check },
+      medical: { total: state.couple.medical.total },
+      rentAmount: state.couple.rentAmount
+    });
+  }
+
+  function daysLeft() {
+    var now = new Date();
+    var end = new Date(2026, 11, 31, 23, 59, 59);
+    var diff = Math.ceil((end - now) / 86400000);
+    return diff;
   }
 
   /* ------------------------------------------------------------ 입력 바인딩 */
@@ -240,9 +272,9 @@
       s.classList.toggle('done', k < step);
     });
     $('#btn-prev').disabled = step === 1;
-    $('#btn-next').textContent = step === 4 ? '결과 보기' : '다음 단계';
+    $('#btn-next').textContent = step === 4 ? '진단서 보기' : '다음 단계';
     $('#step-error').classList.remove('show');
-    if (opts.scroll !== false && window.innerWidth < 760) {
+    if (opts.scroll !== false && window.innerWidth < 780) {
       var shell = $('.diag-shell');
       if (shell) window.scrollTo({ top: shell.offsetTop - 80, behavior: 'smooth' });
     }
@@ -261,11 +293,9 @@
   }
   function live() {
     var res = TE.computeYearEnd(engineInput());
-    var d = res.detail;
     var settle = res.settle;
     var amount = $('#side-amount');
     amount.textContent = won(Math.abs(settle));
-    amount.style.color = settle < 0 ? 'var(--emerald)' : (settle > 0 ? 'var(--red)' : 'var(--navy)');
     $('#side-label').textContent = state.grossSalary > 0
       ? (settle < 0 ? '예상 환급액' : settle > 0 ? '예상 추가납부' : '정산 금액 0원')
       : '금액을 입력하면 바로 계산됩니다';
@@ -280,26 +310,72 @@
     var input = engineInput();
     var res = TE.computeYearEnd(input);
     var diag = TE.diagnose(input);
-    var d = res.detail;
-    lastResult = res; lastDiag = diag;
+    var pres = TE.buildPrescription(input);
+    lastResult = res; lastDiag = diag; lastPres = pres;
+    rxChoice = {};
 
     /* 상단 */
     var refund = res.settle < 0;
     var amtEl = $('#res-amount');
-    amtEl.textContent = (refund ? '' : '') + won(Math.abs(res.settle));
+    amtEl.textContent = won(Math.abs(res.settle));
     amtEl.className = 'rt-amount num ' + (refund ? 'refund' : 'due');
     $('#res-headline').textContent = refund
       ? '돌려받을 세금이 남아 있습니다'
       : (res.settle > 0 ? '내야 할 세금이 남아 있습니다' : '정산 금액이 없습니다');
     $('#res-sub').textContent = refund
-      ? '지금 신고 방식 기준 예상 환급액입니다. 아래에서 더 줄일 수 있는 금액을 확인하세요.'
-      : '지금 신고 방식 기준 예상 추가납부액입니다. 공제를 채우면 줄어들 수 있습니다.';
+      ? '지금 신고 방식 기준 예상 환급액입니다. 아래 처방전에서 더 줄일 수 있는 금액과 실행 순서를 확인하세요.'
+      : '지금 신고 방식 기준 예상 추가납부액입니다. 공제를 채우면 이 금액이 줄어듭니다.';
     $('#res-gross').textContent = won(res.gross);
     $('#res-base').textContent = won(res.taxBase);
     $('#res-calc').textContent = won(res.calcTax);
     $('#res-credit').textContent = won(res.totalCredit);
 
-    /* KPI */
+    renderVerdict(res, pres);
+    renderKpis(res, diag);
+    renderUrgent(res, pres);
+    renderDeductionTable(res);
+    renderBars(res);
+    renderPlan(input, pres);
+    renderNjob(res);
+    renderHealth();
+    renderCouple();
+    renderWhatIf();
+    render2026();
+
+    applyLock();
+    $('#result').hidden = false;
+  }
+
+  function renderVerdict(res, pres) {
+    var pot = pres.totalSaving;
+    $('#res-saving-amount').textContent = pot > 0 ? won(pot) : '0원';
+    $('#res-saving-note').textContent = pot > 0
+      ? '연금·기부·카드 문턱 등 지금 실행할 수 있는 처방 ' + pres.items.filter(function (i) {
+        return i.type === 'deposit' || i.type === 'move'; }).length + '건을 모두 실행했을 때 줄어드는 세금입니다.'
+      : '지금 입력값에서는 추가로 채울 공제가 없습니다. 한도를 모두 채웠습니다.';
+    var base = Math.max(res.determined, pot, 1);
+    $('#res-saving-bar').style.width = Math.min(100, Math.round(pot / base * 100)) + '%';
+    $('#res-saving-cap').textContent = '결정세액 ' + won(res.determined);
+
+    /* 환급·추가납부 비교 */
+    var after = res.settle - pot;
+    var max = Math.max(Math.abs(res.settle), Math.abs(after), 1);
+    function row(label, value, cls) {
+      var refundNow = value <= 0;
+      var abs = Math.abs(value);
+      var w = Math.max(2, Math.round(abs / max * 100));
+      return '<div class="cmp-row"><div class="cmp-head"><span>' + label + '</span>' +
+        '<b class="' + (abs === 0 ? 'zero' : refundNow ? 'refund' : 'due') + '">' +
+        (abs === 0 ? '0원' : (refundNow ? '환급 ' : '추가납부 ') + won(abs)) + '</b></div>' +
+        '<div class="cmp-track"><span class="cmp-fill ' + (abs === 0 ? '' : refundNow ? '' : 'due') + '" style="width:' + w + '%"></span></div></div>';
+    }
+    $('#res-compare').innerHTML =
+      row('지금 신고 방식', res.settle) +
+      row('처방을 모두 실행하면', after) +
+      '<p class="cmp-note">처방 후 금액은 처방전의 절세액을 모두 반영한 예상치입니다. 실제 환급액은 회사 정산 방식과 증빙에 따라 달라집니다.</p>';
+  }
+
+  function renderKpis(res, diag) {
     $('#kpi-potential').textContent = diag.potential > 0 ? won(diag.potential) : '0원';
     $('#kpi-missed').textContent = diag.missedCount + '건';
     var njob = njobResult(res);
@@ -307,19 +383,24 @@
     $('#kpi-side-sub').textContent = njob
       ? '5월 종합소득세 기준 · 기납부 ' + won(njob.prepaid) + ' 차감'
       : '부업 소득이 없으면 발생하지 않습니다';
+  }
 
-    /* 공제 표 */
-    renderDeductionTable(res);
-    renderBars(res);
-    renderPlan(input);
-    renderHealth();
-    renderCouple();
-    renderWhatIf();
-    render2026();
-
-    /* 잠금 상태 */
-    applyLock();
-    $('#result').hidden = false;
+  function renderUrgent(res, pres) {
+    var d = daysLeft();
+    $('#res-dday').textContent = d > 0
+      ? '오늘부터 ' + d + '일 남았습니다 · 2026년 귀속 마감'
+      : (d === 0 ? '오늘이 마감일입니다 · 2026년 귀속' : '2026년 귀속 마감이 지났습니다');
+    var items = pres.urgent.slice();
+    var box = $('#res-urgent');
+    if (!items.length) {
+      box.innerHTML = '<p class="urgent-empty">지금 입력값에서는 12월 31일 마감으로 급한 항목이 없습니다. 1월 회사 제출 서류(부양가족·월세 요건)만 확인하세요.</p>';
+      return;
+    }
+    box.innerHTML = items.map(function (it, i) {
+      return '<div class="urgent-item"><span class="u-no">' + (i + 1) + '</span>' +
+        '<span class="u-t">' + esc(it.title) + '<br><span style="font-size:12px;color:rgba(247,240,227,.5)">' + esc(it.where) + '</span></span>' +
+        '<span class="u-s">−' + won(it.saving) + '<small>세금 감소</small></span></div>';
+    }).join('');
   }
 
   function renderDeductionTable(res) {
@@ -350,7 +431,7 @@
     rows.push('<tr class="total"><td>' + (res.settle <= 0 ? '환급 예상' : '추가납부 예상') + '</td><td class="r">' +
       won(Math.abs(res.settle)) + '</td></tr>');
     var note = state.prepaidTax == null
-      ? '<p class="hint" style="margin-top:10px;font-size:12.5px;color:var(--muted-light);">기납부세액을 비워 두어 산출세액의 90%를 이미 낸 것으로 가정했습니다. 원천징수영수증의 기납부세액을 넣으면 정산 금액이 정확해집니다.</p>'
+      ? '<p class="hint" style="margin-top:12px;font-size:12.5px;color:var(--muted-light);line-height:1.7;">기납부세액을 비워 두어 산출세액의 90%를 이미 낸 것으로 가정했습니다. 원천징수영수증의 기납부세액을 넣으면 정산 금액이 정확해집니다.</p>'
       : '';
     $('#res-deductions').innerHTML = '<table class="table">' + rows.join('') + '</table>' + note;
   }
@@ -362,7 +443,7 @@
     ]).filter(function (i) { return i.amount > 0; });
     var total = items.reduce(function (s, i) { return s + i.amount; }, 0) || 1;
     var cls = ['', 'gold', 'navy'];
-    var html = '<p style="font-size:13px;font-weight:700;color:var(--muted);margin-bottom:6px;">세액공제 구성</p>';
+    var html = '<p style="font-size:13px;font-weight:700;color:var(--muted);margin-bottom:8px;letter-spacing:.02em;">세액공제 구성</p>';
     items.forEach(function (i, k) {
       var pct = (i.amount / total) * 100;
       html += '<div class="bar-row"><span class="lbl">' + i.label + '</span>' +
@@ -372,41 +453,215 @@
     $('#res-bars').innerHTML = html;
   }
 
-  function renderPlan(input) {
-    var plan = TE.buildActionPlan(input);
-    var box = $('#res-plan');
-    if (!unlocked) {
-      var teaser = plan.length ? plan : [{ title: '연금계좌 한도 점검', effect: 1, action: '한도 확인', deadline: '12월 31일', note: '' }];
-      box.innerHTML = teaser.map(function (p, i) {
-        return '<div class="plan-item"><span class="plan-no">' + (i + 1) + '</span>' +
-          '<div><h5>' + p.title + '</h5><p>마감 ' + p.deadline + ' · 세금 감소액은 리포트에서 확인</p></div>' +
-          '<span class="eff">●●●,●●●원<small>세금 감소</small></span></div>';
-      }).join('');
-      return;
+  /* ------------------------------------------------------------- 처방전 */
+  function rxFigure(label, value, cls) {
+    return '<div><span>' + label + '</span><b class="' + (cls || '') + '">' + value + '</b></div>';
+  }
+  function rxItemHtml(it) {
+    var checked = it.type === 'deposit' || it.type === 'move' ? (rxChoice[it.id] !== false) : !!rxChoice[it.id];
+    var figs = '';
+    if (it.type === 'deposit') {
+      figs = rxFigure('넣을 돈', won(it.amount)) +
+        rxFigure('세금 감소', '−' + won(it.saving), 'pos') +
+        rxFigure('실질 부담', won(it.burden));
+    } else if (it.type === 'move') {
+      figs = rxFigure('옮길 결제액', won(it.amount)) +
+        rxFigure('세금 감소', '−' + won(it.saving), 'pos') +
+        rxFigure('새 지출', '0원');
+    } else if (it.type === 'optional') {
+      figs = rxFigure('더 쓸 돈', won(it.amount)) +
+        rxFigure('세금 감소', '−' + won(it.saving), 'pos') +
+        rxFigure('실질 부담', won(it.burden));
+    } else if (it.type === 'claim') {
+      figs = rxFigure('공제 대상', won(it.amount)) +
+        rxFigure('세금 감소', it.saving > 0 ? '−' + won(it.saving) : '요건 확인', 'pos');
+    } else {
+      figs = rxFigure('필요 금액', won(it.amount)) + rxFigure('세금 감소', it.saving > 0 ? '−' + won(it.saving) : '문턱 미달', 'pos');
     }
-    if (!plan.length) {
-      box.innerHTML = '<p style="color:var(--muted);font-size:14px;">지금 입력값에서는 추가로 채울 공제가 없습니다. 연금계좌 한도를 모두 채웠고 카드 문턱도 넘겼습니다.</p>';
-      return;
-    }
-    box.innerHTML = plan.map(function (p, i) {
-      return '<div class="plan-item"><span class="plan-no">' + (i + 1) + '</span>' +
-        '<div><h5>' + p.title + '</h5><p>' + p.action + ' · ' + p.deadline + '<br>' + p.note + '</p></div>' +
-        '<span class="eff">' + (p.effect > 0 ? '+' + won(p.effect) : '–') + '<small>세금 감소</small></span></div>';
-    }).join('');
+    return '<div class="rx-item' + (checked ? '' : ' done') + '" data-rx="' + it.id + '">' +
+      '<label class="rx-check"><input type="checkbox" data-rx-check="' + it.id + '"' + (checked ? ' checked' : '') + ' aria-label="' + esc(it.title) + '"><span></span></label>' +
+      '<div class="rx-body">' +
+        '<div class="rx-top"><span class="rx-cat">' + esc(it.cat) + '</span><span class="rx-badge">' + esc(it.badge) + '</span>' +
+          (it.deadline ? '<span class="rx-deadline">' + esc(it.deadline) + '</span>' : '') + '</div>' +
+        '<h5>' + esc(it.title) + '</h5>' +
+        '<p class="rx-how">' + esc(it.action) + ' <span style="color:var(--muted-light)">·</span> ' + esc(it.where) + '</p>' +
+        '<div class="rx-figures">' + figs + '</div>' +
+        '<p class="rx-note">' + esc(it.note) + '</p>' +
+      '</div></div>';
   }
 
+  function rxSummaryHtml(pres) {
+    var sel = pres.items.filter(function (i) {
+      return (i.type === 'deposit' || i.type === 'move') ? rxChoice[i.id] !== false : !!rxChoice[i.id];
+    });
+    var saving = sel.reduce(function (s, i) { return s + i.saving; }, 0);
+    var burden = sel.filter(function (i) { return i.type === 'deposit'; })
+      .reduce(function (s, i) { return s + i.burden; }, 0);
+    return '<div class="rx-summary">' +
+      '<div><span>선택한 처방</span><b>' + sel.length + '건</b></div>' +
+      '<div><span>예상 절세</span><b class="pos">−' + won(saving) + '</b></div>' +
+      '<div><span>실제 현금 부담</span><b>' + won(burden) + '</b></div>' +
+      '</div>';
+  }
+
+  function renderPlan(input, pres) {
+    pres = pres || TE.buildPrescription(input);
+    var box = $('#res-plan');
+    var core = pres.items.filter(function (i) { return i.type === 'deposit' || i.type === 'move' || i.type === 'claim' || i.type === 'info'; });
+    var opt = pres.items.filter(function (i) { return i.type === 'optional'; });
+    if (!pres.items.length) {
+      box.innerHTML = '<p class="rx-intro">지금 입력값에서는 추가로 채울 공제가 없습니다. 연금계좌 한도를 모두 채웠고 카드 문턱도 넘겼습니다.</p>';
+      return;
+    }
+    var html = '<p class="rx-intro">우선순위대로 정리했습니다. 체크한 항목의 절세액이 위 합계에 바로 더해집니다. 금액은 같은 엔진으로 넣기 전·후 결정세액을 다시 계산해 구했습니다.</p>';
+    html += rxSummaryHtml(pres) + core.map(rxItemHtml).join('');
+    if (opt.length) {
+      html += '<p class="rx-group-title">선택 사항 · 소비를 늘리는 항목</p>';
+      html += opt.map(rxItemHtml).join('');
+    }
+    box.innerHTML = html;
+    bindRx();
+  }
+
+  function bindRx() {
+    var box = $('#res-plan');
+    $$('[data-rx-check]', box).forEach(function (cb) {
+      cb.addEventListener('change', function () {
+        rxChoice[cb.getAttribute('data-rx-check')] = cb.checked;
+        var item = cb.closest('.rx-item');
+        if (item) item.classList.toggle('done', !cb.checked);
+        var summary = $('.rx-summary', box);
+        if (summary && lastPres) summary.outerHTML = rxSummaryHtml(lastPres);
+        bindRxSummaryKeep();
+        if (lastResult && lastPres) renderVerdict(lastResult, selectedPres(lastPres));
+      });
+    });
+  }
+  function bindRxSummaryKeep() {
+    // 체크 후 합계 DOM이 교체되므로 이벤트는 위임 방식으로 유지
+  }
+  function selectedPres(pres) {
+    var saving = pres.items.filter(function (i) {
+      return (i.type === 'deposit' || i.type === 'move') ? rxChoice[i.id] !== false : !!rxChoice[i.id];
+    }).reduce(function (s, i) { return s + i.saving; }, 0);
+    return { totalSaving: saving, items: pres.items, urgent: pres.urgent };
+  }
+
+  /* -------------------------------------------------------- 5월 신고 전략 */
+  function renderNjob(res) {
+    var box = $('#res-njob');
+    if (state.sideType === 'none' || !state.sideRevenue) {
+      box.innerHTML = '<p class="rx-intro">부업 유형과 수입을 넣으면 단순경비율·기준경비율·간편장부를 같은 조건으로 비교해 5월 종합소득세가 가장 낮은 신고 방식을 찾아 드립니다.</p>';
+      return;
+    }
+    var t = TRADES[state.sideTrade] || TRADES.service;
+    var otherCredits = res.totalCredit - res.detail.earnedCredit;
+
+    /* 기타소득(강연·원고료)은 경비율 비교 대신 분리과세·합산 판단 */
+    if (state.sideType === 'other') {
+      var oi = otherIncomeResult();
+      var njobO = njobResult(res);
+      var htmlO = '<p class="sc-lead">강연·원고료 <b>' + won(state.sideRevenue) + '</b>는 필요경비 60%를 인정받아 소득금액 <b>' + won(oi.income) +
+        '</b>으로 계산됩니다. 원천징수 ' + won(oi.withheld) + '(22%)는 5월에 차감됩니다.</p>';
+      htmlO += '<table class="table sc-table"><tr><th>구분</th><th class="r">금액</th></tr>' +
+        '<tr><td>수입금액</td><td class="r">' + won(oi.revenue) + '</td></tr>' +
+        '<tr><td>필요경비 60%</td><td class="r">− ' + won(oi.expense) + '</td></tr>' +
+        '<tr class="total"><td>기타소득금액</td><td class="r">' + won(oi.income) + '</td></tr>' +
+        '<tr><td>원천징수 22%</td><td class="r">− ' + won(oi.withheld) + '</td></tr>' +
+        '<tr class="total"><td>5월 추가납부</td><td class="r">' + won(njobO ? Math.max(0, njobO.settle) : 0) + '</td></tr></table>';
+      htmlO += '<p class="rx-note" style="margin-top:10px;">' + (oi.separate
+        ? '소득금액이 300만 원 이하라 <b>분리과세</b>를 선택할 수 있습니다. 종합소득에 합산하지 않아 근로소득 세율이 올라가지 않습니다.'
+        : '소득금액이 300만 원을 넘어 종합소득에 합산됩니다. 다른 부업 소득과 합쳐 5월에 신고해야 합니다.') +
+        '</p>';
+      htmlO += '<div class="sc-cards"><div class="sc-card"><h5>12월 말 긴급 행동 카드</h5><ul>' +
+        '<li>올해 지급분의 원천징수영수증(3.3% 또는 22%)을 받아 두기</li>' +
+        '<li>원고료·강연료 계약서와 지급일을 확인해 귀속 연도 확정</li>' +
+        '<li>내년 5월 신고 전까지 다른 소득과 합산해 미리 계산</li></ul></div>' +
+        '<div class="sc-card"><h5>건강보험 연결</h5><p>기타소득도 보수외소득에 포함됩니다. 소득금액이 2,000만 원을 넘으면 피부양자 자격이 흔들립니다.</p></div></div>';
+      box.innerHTML = htmlO;
+      return;
+    }
+
+    var cmp = TE.njobCompare({
+      gross: state.grossSalary, revenue: state.sideRevenue, expense: state.sideExpense,
+      simpleRate: t.simple, standardRate: t.standard,
+      keyExpense: state.sideType === 'business' ? Math.round(state.sideRevenue * 0.10) : 0,
+      deductions: res.totalDeduction, otherCredits: otherCredits,
+      prepaid: res.prepaid, withheldBiz: sideWithheld()
+    });
+
+    var html = '<p class="sc-lead">부업 수입 <b>' + won(state.sideRevenue) + '</b> 기준입니다. 경비율에 따라 5월 추가납부가 ' +
+      (cmp.spread > 0 ? '<b>' + won(cmp.spread) + '</b>까지' : '') + ' 달라집니다.</p>';
+
+    html += '<table class="table sc-table"><tr><th>신고 방식</th><th class="r">소득금액</th><th class="r">5월 추가납부</th></tr>';
+    cmp.rows.forEach(function (row) {
+      var best = cmp.best && row.key === cmp.best.key;
+      html += '<tr class="' + (best ? 'best' : '') + '"><td>' + esc(row.label) + (row.capped ? ' <span class="muted">(배율 한도)</span>' : '') + '</td>' +
+        '<td class="r">' + won(row.income) + '</td><td class="r">' + won(Math.max(0, row.settle)) + (best ? ' <span style="color:var(--emerald);font-size:11px">최적</span>' : '') + '</td></tr>';
+    });
+    html += '</table>';
+    html += '<p class="rx-note" style="margin-top:10px;">3.3%로 이미 낸 세금 ' + won(sideWithheld()) + '을 뺀 금액입니다. 업종별 단순·기준경비율과 2.8배 배율 한도를 그대로 적용했습니다.' +
+      (state.sideExpense > 0 ? '' : ' 필요경비를 넣으면 간편장부 방식도 함께 비교합니다.') + '</p>';
+
+    /* 배우자 분산 */
+    var spouse = spouseComputed();
+    var spSaving = spouse ? TE.spouseSpreadSaving({
+      businessIncome: sideIncomeTotal(), myRate: res.marginalRate, spouseRate: spouse.marginalRate
+    }) : null;
+    html += '<div class="sc-cards">';
+    html += '<div class="sc-card"><h5>배우자 분산</h5>';
+    if (!spouse) {
+      html += '<p>아래 부부 배분에 배우자 총급여를 넣으면, 부업 소득을 배우자 명의로 돌릴 때의 절세 추정을 계산합니다.</p>';
+    } else if (spSaving.rateGap <= 0) {
+      html += '<p>배우자 한계세율(' + (spouse.marginalRate * 100) + '%)이 내 한계세율(' + (res.marginalRate * 100) + '%)보다 낮지 않아 분산 효과가 없습니다. 이 경우에는 본인 명의로 두는 편이 낫습니다.</p>';
+    } else {
+      html += '<p>내 한계세율 ' + (res.marginalRate * 100) + '% · 배우자 ' + (spouse.marginalRate * 100) + '% → 차이 ' +
+        (spSaving.rateGap * 100).toFixed(1) + '%p.</p>' +
+        '<b class="big">약 ' + won(spSaving.saving) + ' 절세 추정</b>' +
+        '<p style="font-size:11.5px">추정치입니다. 실제 사업자 명의·계약 주체·증빙에 따라 달라지므로 세무사 확인이 필요합니다. 명의만 바꾸는 것은 인정되지 않습니다.</p>';
+    }
+    html += '</div>';
+
+    /* 12월 긴급 행동 */
+    html += '<div class="sc-card"><h5>12월 말 긴급 행동 카드</h5><ul>' +
+      '<li>올해 지급분과 내년 지급분의 귀속 시기를 계약서·세금계산서로 확정</li>' +
+      '<li>12월까지 쓴 사업 경비(교통·통신·도서·장비) 영수증과 세금계산서 정리</li>' +
+      '<li>1~2월 원천징수영수증과 지급명세서 금액 대조, 5월 31일 신고 전 준비</li>' +
+      '</ul></div></div>';
+
+    /* 수입 구간별 전략 */
+    var income = sideIncomeTotal();
+    html += '<div class="sc-bands"><p class="rx-group-title" style="margin-top:0">부업 소득 구간별 최적 전략</p>';
+    REVENUE_BANDS.forEach(function (b, i) {
+      var from = i === 0 ? 0 : REVENUE_BANDS[i - 1].to;
+      var now = income >= from && income < b.to;
+      html += '<div class="sc-band' + (now ? ' now' : '') + '"><span>' + esc(b.label) + '</span><p>' + esc(b.text) + '</p></div>';
+    });
+    html += '</div>';
+
+    box.innerHTML = html;
+  }
+
+  /* --------------------------------------------------------- 건강보험 */
   function renderHealth() {
     var h = healthResult();
     var wrap = $('#gauge-wrap');
     var ratio = h ? Math.max(0.02, Math.min(1, h.ratio)) : 0.02;
-    var color = !h ? '#c9d1da' : h.level === 'danger' ? '#b3452f' : h.level === 'warn' ? '#a9822f' : '#0b6f5c';
+    var color = !h ? '#c9d1da' : h.level === 'danger' ? '#a8402c' : h.level === 'warn' ? '#a9822f' : '#0b6f5c';
     var R = 78, CIRC = Math.PI * R;
     wrap.innerHTML =
       '<svg viewBox="0 0 190 105" aria-hidden="true">' +
-      '<path d="M 17 95 A 78 78 0 0 1 173 95" fill="none" stroke="#eae4d8" stroke-width="14" stroke-linecap="round"/>' +
+      '<path d="M 17 95 A 78 78 0 0 1 173 95" fill="none" stroke="#efe9dc" stroke-width="14" stroke-linecap="round"/>' +
       '<path d="M 17 95 A 78 78 0 0 1 173 95" fill="none" stroke="' + color + '" stroke-width="14" stroke-linecap="round" ' +
-      'stroke-dasharray="' + (CIRC * ratio).toFixed(1) + ' ' + CIRC.toFixed(1) + '"/>' +
-      '</svg>';
+      'stroke-dasharray="' + (CIRC * ratio).toFixed(1) + ' ' + CIRC.toFixed(1) + '"/></svg>';
+
+    var band = $('#res-health-band');
+    var assess = h ? h.otherIncome : 0;
+    var pct = Math.max(0, Math.min(100, assess / 20000000 * 100));
+    band.innerHTML = '<div class="hb-track"><span class="hb-safe"></span><span class="hb-warn"></span><span class="hb-danger"></span></div>' +
+      '<span class="hb-marker" style="left:' + pct + '%"></span>' +
+      '<div class="hb-labels"><span>0</span><span>1,500만 주의</span><span>2,000만 탈락</span></div>';
+
     if (!h) {
       $('#gauge-label').textContent = '부업 소득 없음';
       $('#gauge-label').className = 'gauge-label safe';
@@ -424,9 +679,14 @@
     rows.push('<tr><td class="muted">기준 초과분</td><td class="r">' + won(h.excess) + '</td></tr>');
     rows.push('<tr><td class="muted">추가 건강보험료(월)</td><td class="r">' + won(h.monthlyPremium) + '</td></tr>');
     rows.push('<tr><td class="muted">연간 부담</td><td class="r">' + won(h.annualPremium) + '</td></tr>');
+    rows.push('<tr><td class="muted">피부양자 상태</td><td class="r">' + (state.isDependent ? '가족 피부양자' : '지역·직장가입자') + '</td></tr>');
+    if (state.isDependent && h.otherIncome > 15000000) {
+      rows.push('<tr><td class="muted">대비할 일</td><td class="r">' + (h.otherIncome > 20000000 ? '지역가입자 전환 보험료 확인' : '소득 1,500만 초과 주의') + '</td></tr>');
+    }
     $('#res-health').innerHTML = rows.join('');
   }
 
+  /* --------------------------------------------------------- 부부 배분 */
   function coupleA() {
     return {
       grossSalary: state.grossSalary, dependents: state.dependents,
@@ -448,32 +708,23 @@
   function renderCouple() {
     var box = $('#res-couple');
     if (!state.couple.grossSalary) {
-      box.innerHTML = '<p style="font-size:14px;color:var(--muted);">배우자 총급여를 넣으면 카드·의료비·월세를 어느 쪽으로 몰아야 유리한지 네 가지 조합을 비교합니다.</p>';
-      return;
-    }
-    if (!unlocked) {
-      box.innerHTML = '<p style="font-size:14px;color:var(--muted);margin-bottom:14px;">네 가지 조합을 모두 계산했습니다. 어느 쪽이 유리한지와 차액은 리포트에서 열립니다.</p>' +
-        '<table class="table"><tr><th>카드</th><th>월세·의료비</th><th class="r">합산 결정세액</th></tr>' +
-        ['본인', '배우자'].map(function (a) {
-          return ['본인', '배우자'].map(function (b) {
-            return '<tr><td>' + a + '</td><td>' + b + '</td><td class="r">●●●,●●●원</td></tr>';
-          }).join('');
-        }).join('') + '</table>';
+      box.innerHTML = '<p style="font-size:14px;color:var(--muted);line-height:1.7;">배우자 총급여를 넣으면 카드·의료비·월세를 어느 쪽으로 몰아야 유리한지 네 가지 조합을 비교합니다.</p>';
       return;
     }
     var opt = TE.coupleOptimize(coupleA(), coupleB());
     var best = opt.best;
     box.innerHTML =
-      '<p style="font-size:14px;color:var(--muted);margin-bottom:14px;">최적 조합: 카드 <b>' + (best.cardOwner === 'A' ? '본인' : '배우자') +
-      '</b> · 월세·의료비 <b>' + (best.creditOwner === 'A' ? '본인' : '배우자') + '</b></p>' +
+      '<p style="font-size:14px;color:var(--muted);margin-bottom:14px;line-height:1.7;">최적 조합: 카드 <b style="color:var(--ink)">' + (best.cardOwner === 'A' ? '본인' : '배우자') +
+      '</b> · 월세·의료비 <b style="color:var(--ink)">' + (best.creditOwner === 'A' ? '본인' : '배우자') + '</b></p>' +
       '<table class="table"><tr><th>카드</th><th>월세·의료비</th><th class="r">합산 결정세액</th><th class="r">차이</th></tr>' +
       opt.options.map(function (o) {
         var isBest = o === best;
-        return '<tr' + (isBest ? ' class="total"' : '') + '><td>' + (o.cardOwner === 'A' ? '본인' : '배우자') +
+        return '<tr' + (isBest ? ' class="best"' : '') + '><td>' + (o.cardOwner === 'A' ? '본인' : '배우자') +
           '</td><td>' + (o.creditOwner === 'A' ? '본인' : '배우자') + '</td><td class="r">' + won(o.household) +
           '</td><td class="r">' + (isBest ? '최적' : '+' + won(o.household - best.household)) + '</td></tr>';
       }).join('') + '</table>' +
-      '<p style="margin-top:14px;font-size:15px;font-weight:700;color:var(--emerald);">최적 배분으로 ' + won(opt.saving) + ' 절감</p>';
+      '<p style="margin-top:16px;font-size:16px;font-weight:700;color:var(--emerald);">최적 배분으로 ' + won(opt.saving) + ' 절감</p>' +
+      '<p class="rx-note">월세는 부부 합산 1,000만 원 한도, 카드는 25% 문턱이 있어 한쪽에 몰아야 유리한 경우가 많습니다.</p>';
   }
 
   function render2026() {
@@ -551,7 +802,7 @@
     unlocked = v;
     try { localStorage.setItem('tp26_unlocked', v ? '1' : ''); } catch (e) {}
     applyLock();
-    if (v && lastResult) { renderPlan(engineInput()); renderCouple(); }
+    if (v && lastResult) { renderPlan(engineInput(), lastPres); renderNjob(lastResult); renderCouple(); }
   }
 
   /* ------------------------------------------------------------- 인쇄 리포트 */
@@ -572,17 +823,24 @@
       return '<table class="table">' + rowsHtml + '</table>';
     }
     var html = '';
-    html += '<h3 class="pr-h">1. 공제 내역</h3>' + $('#res-deductions').innerHTML;
-    html += '<h3 class="pr-h">2. 절세 액션 플랜</h3>' + ($('#res-plan').innerHTML || '');
-    html += '<h3 class="pr-h">3. 절세 여력 시뮬레이션</h3>' + tableOf($('#wf-table').innerHTML);
+    html += '<h3 class="pr-h">1. 진단 요약</h3>' +
+      '<table class="table"><tr><th>항목</th><th class="r">금액</th></tr>' +
+      '<tr><td>지금 더 줄일 수 있는 세금</td><td class="r">' + $('#res-saving-amount').textContent + '</td></tr>' +
+      '<tr><td>5월 예상 추가납부</td><td class="r">' + $('#kpi-side').textContent + '</td></tr>' +
+      '<tr><td>건강보험 위험도</td><td class="r">' + $('#gauge-label').textContent + '</td></tr></table>';
+    html += '<h3 class="pr-h">2. 공제 내역</h3>' + $('#res-deductions').innerHTML;
     html += '<div class="page-break"></div>';
-    html += '<h3 class="pr-h">4. 부부 배분 비교</h3>' + $('#res-couple').innerHTML;
-    html += '<h3 class="pr-h">5. 건강보험 리스크</h3>' + tableOf($('#res-health').innerHTML);
+    html += '<h3 class="pr-h">3. 맞춤 절세 처방전</h3>' + ($('#res-plan').innerHTML || '');
+    html += '<h3 class="pr-h">4. 5월 종합소득세·신고 전략</h3>' + ($('#res-njob').innerHTML || '');
+    html += '<div class="page-break"></div>';
+    html += '<h3 class="pr-h">5. 부부 배분 비교</h3>' + ($('#res-couple').innerHTML || '');
+    html += '<h3 class="pr-h">6. 건강보험 리스크</h3>' + tableOf($('#res-health').innerHTML);
     if (diag && diag.missed.length) {
-      html += '<h3 class="pr-h">6. 놓친 공제 점검</h3><ul style="font-size:10pt;line-height:1.7;">';
+      html += '<h3 class="pr-h">7. 놓친 공제 점검</h3><ul style="font-size:10pt;line-height:1.7;">';
       diag.missed.forEach(function (m) { html += '<li><b>' + m.title + '</b> — ' + m.detail + '</li>'; });
       html += '</ul>';
     }
+    html += '<h3 class="pr-h">8. 2026 개정 세법 판정</h3>' + $('#res-2026').innerHTML;
     $('#pr-body').innerHTML = html;
   }
 
@@ -667,7 +925,7 @@
       if (step < 4) { goStep(step + 1); return; }
       render();
       $('#result').scrollIntoView({ behavior: 'smooth', block: 'start' });
-      if (!unlocked) toast('무료 진단이 완료되었습니다. 상세 리포트를 확인해 보세요.');
+      if (!unlocked) toast('무료 진단이 끝났습니다. 처방전은 결제 후 열립니다.');
     });
     $$('.diag-step').forEach(function (s) {
       s.addEventListener('click', function () { goStep(Number(s.getAttribute('data-step'))); });
