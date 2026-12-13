@@ -503,7 +503,7 @@ section[id] { scroll-margin-top: 90px; }
 .panel.locked { max-height: 320px; overflow: hidden; }
 .panel.locked.unlocked { max-height: none; }
 .locked .lock-inner { filter: blur(6px); opacity: .22; user-select: none; pointer-events: none; max-height: 260px; overflow: hidden; }
-.locked.unlocked .lock-inner { max-height: none; overflow: visible; }
+.locked.unlocked .lock-inner { max-height: none; overflow: visible; pointer-events: auto; }
 .lock-overlay {
   position: absolute; inset: 56px 0 0 0; display: grid; place-items: center; text-align: center; padding: 18px 26px 22px;
   background: linear-gradient(180deg, rgba(255,255,255,.8) 0%, #fff 34%);
