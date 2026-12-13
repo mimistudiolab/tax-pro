@@ -454,6 +454,8 @@ section[id] { scroll-margin-top: 90px; }
 
 /* 결과 그리드 */
 .result-grid { display: grid; grid-template-columns: 1.22fr .78fr; gap: 20px; margin-top: 22px; }
+.result-grid-even { grid-template-columns: 1fr 1fr; }
+.check-grid.one-col { grid-template-columns: 1fr; }
 
 /* 표 */
 .table { width: 100%; border-collapse: collapse; font-size: 15px; }
@@ -495,8 +497,8 @@ section[id] { scroll-margin-top: 90px; }
 
 /* 잠금 */
 .locked { position: relative; }
-.panel.locked { max-height: 560px; overflow: hidden; }
-.locked .lock-inner { filter: blur(9px); opacity: .38; user-select: none; pointer-events: none; max-height: 480px; overflow: hidden; }
+.panel.locked { max-height: 500px; overflow: hidden; }
+.locked .lock-inner { filter: blur(7px); opacity: .45; user-select: none; pointer-events: none; max-height: 480px; overflow: hidden; }
 .lock-overlay {
   position: absolute; inset: 62px 0 0 0; display: grid; place-items: center; text-align: center; padding: 20px 26px 26px;
   background: linear-gradient(180deg, rgba(255,255,255,.55) 0%, rgba(255,255,255,.97) 24%, #fff 100%);
