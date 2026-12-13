@@ -1,0 +1,4796 @@
+{
+ "card": [
+  {
+   "inp": [
+    62000000,
+    12000000,
+    6000000,
+    1500000,
+    1200000,
+    900000,
+    600000,
+    0
+   ],
+   "want": {
+    "threshold": 15500000,
+    "base": 1200000,
+    "additional": 1020000,
+    "deduction": 2220000,
+    "baseLimit": 3000000
+   }
+  },
+  {
+   "inp": [
+    36000000,
+    9000000,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "want": {
+    "threshold": 9000000,
+    "base": 0,
+    "additional": 0,
+    "deduction": 0,
+    "baseLimit": 3000000
+   }
+  },
+  {
+   "inp": [
+    80000000,
+    20000000,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "want": {
+    "threshold": 20000000,
+    "base": 0,
+    "additional": 0,
+    "deduction": 0,
+    "baseLimit": 2500000
+   }
+  },
+  {
+   "inp": [
+    30000000,
+    0,
+    7500000,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "want": {
+    "threshold": 7500000,
+    "base": 0,
+    "additional": 0,
+    "deduction": 0,
+    "baseLimit": 3000000
+   }
+  },
+  {
+   "inp": [
+    100000000,
+    25000000,
+    5000000,
+    0,
+    2000000,
+    0,
+    0,
+    0
+   ],
+   "want": {
+    "threshold": 25000000,
+    "base": 1500000,
+    "additional": 800000,
+    "deduction": 2300000,
+    "baseLimit": 2500000
+   }
+  },
+  {
+   "inp": [
+    73100000,
+    5850000,
+    17990000,
+    10750000,
+    18060000,
+    9620000,
+    12130000,
+    1
+   ],
+   "want": {
+    "threshold": 18275000,
+    "base": 4894500,
+    "additional": 14711000,
+    "deduction": 6000000,
+    "baseLimit": 3000000
+   }
+  },
+  {
+   "inp": [
+    109800000,
+    17590000,
+    2450000,
+    420000,
+    7050000,
+    19470000,
+    4280000,
+    2
+   ],
+   "want": {
+    "threshold": 27450000,
+    "base": 0,
+    "additional": 9096000,
+    "deduction": 3000000,
+    "baseLimit": 3500000
+   }
+  },
+  {
+   "inp": [
+    79900000,
+    2350000,
+    1020000,
+    180000,
+    1160000,
+    17980000,
+    2100000,
+    2
+   ],
+   "want": {
+    "threshold": 19975000,
+    "base": 0,
+    "additional": 1716000,
+    "deduction": 1716000,
+    "baseLimit": 3500000
+   }
+  },
+  {
+   "inp": [
+    58000000,
+    18680000,
+    10550000,
+    730000,
+    5560000,
+    15840000,
+    12660000,
+    1
+   ],
+   "want": {
+    "threshold": 14500000,
+    "base": 4011000,
+    "additional": 12358000,
+    "deduction": 6500000,
+    "baseLimit": 3500000
+   }
+  },
+  {
+   "inp": [
+    28900000,
+    230000,
+    11330000,
+    16860000,
+    11960000,
+    16350000,
+    14790000,
+    0
+   ],
+   "want": {
+    "threshold": 7225000,
+    "base": 6358500,
+    "additional": 15761000,
+    "deduction": 6000000,
+    "baseLimit": 3000000
+   }
+  },
+  {
+   "inp": [
+    100200000,
+    6970000,
+    2300000,
+    4680000,
+    2460000,
+    300000,
+    14740000,
+    0
+   ],
+   "want": {
+    "threshold": 25050000,
+    "base": 0,
+    "additional": 1920000,
+    "deduction": 1920000,
+    "baseLimit": 2500000
+   }
+  },
+  {
+   "inp": [
+    54000000,
+    4280000,
+    11010000,
+    2350000,
+    13470000,
+    19820000,
+    10400000,
+    1
+   ],
+   "want": {
+    "threshold": 13500000,
+    "base": 1242000,
+    "additional": 16436000,
+    "deduction": 4242000,
+    "baseLimit": 3500000
+   }
+  },
+  {
+   "inp": [
+    18700000,
+    8000000,
+    19800000,
+    5800000,
+    15620000,
+    6950000,
+    19160000,
+    0
+   ],
+   "want": {
+    "threshold": 4675000,
+    "base": 8178750,
+    "additional": 14776000,
+    "deduction": 6000000,
+    "baseLimit": 3000000
+   }
+  },
+  {
+   "inp": [
+    68000000,
+    12120000,
+    3230000,
+    80000,
+    19030000,
+    1980000,
+    180000,
+    2
+   ],
+   "want": {
+    "threshold": 17000000,
+    "base": 0,
+    "additional": 7830000,
+    "deduction": 3000000,
+    "baseLimit": 4000000
+   }
+  },
+  {
+   "inp": [
+    116200000,
+    6500000,
+    1760000,
+    8170000,
+    18090000,
+    15020000,
+    18530000,
+    0
+   ],
+   "want": {
+    "threshold": 29050000,
+    "base": 0,
+    "additional": 13755000,
+    "deduction": 3000000,
+    "baseLimit": 2500000
+   }
+  },
+  {
+   "inp": [
+    31500000,
+    16460000,
+    16160000,
+    19350000,
+    4030000,
+    2790000,
+    11020000,
+    1
+   ],
+   "want": {
+    "threshold": 7875000,
+    "base": 11940750,
+    "additional": 6034000,
+    "deduction": 6500000,
+    "baseLimit": 3500000
+   }
+  },
+  {
+   "inp": [
+    104000000,
+    5140000,
+    9420000,
+    8400000,
+    13770000,
+    17350000,
+    16720000,
+    0
+   ],
+   "want": {
+    "threshold": 26000000,
+    "base": 0,
+    "additional": 16248000,
+    "deduction": 3000000,
+    "baseLimit": 2500000
+   }
+  },
+  {
+   "inp": [
+    135400000,
+    8430000,
+    14350000,
+    7900000,
+    10690000,
+    11560000,
+    12730000,
+    0
+   ],
+   "want": {
+    "threshold": 33850000,
+    "base": 0,
+    "additional": 11451000,
+    "deduction": 3000000,
+    "baseLimit": 2500000
+   }
+  },
+  {
+   "inp": [
+    89500000,
+    16150000,
+    5410000,
+    12680000,
+    9730000,
+    15120000,
+    19150000,
+    2
+   ],
+   "want": {
+    "threshold": 22375000,
+    "base": 3559500,
+    "additional": 15685000,
+    "deduction": 6500000,
+    "baseLimit": 3500000
+   }
+  },
+  {
+   "inp": [
+    90300000,
+    15650000,
+    7240000,
+    1530000,
+    18260000,
+    1810000,
+    2180000,
+    1
+   ],
+   "want": {
+    "threshold": 22575000,
+    "base": 553500,
+    "additional": 8682000,
+    "deduction": 3553500,
+    "baseLimit": 3000000
+   }
+  },
+  {
+   "inp": [
+    124900000,
+    17050000,
+    3790000,
+    14890000,
+    19930000,
+    9440000,
+    4730000,
+    1
+   ],
+   "want": {
+    "threshold": 31225000,
+    "base": 1351500,
+    "additional": 13167000,
+    "deduction": 4351500,
+    "baseLimit": 3000000
+   }
+  },
+  {
+   "inp": [
+    33900000,
+    5880000,
+    1600000,
+    2990000,
+    3810000,
+    4010000,
+    6920000,
+    0
+   ],
+   "want": {
+    "threshold": 8475000,
+    "base": 598500,
+    "additional": 5204000,
+    "deduction": 3598500,
+    "baseLimit": 3000000
+   }
+  },
+  {
+   "inp": [
+    35400000,
+    14340000,
+    1460000,
+    12950000,
+    14370000,
+    2140000,
+    14200000,
+    2
+   ],
+   "want": {
+    "threshold": 8850000,
+    "base": 5146500,
+    "additional": 10864000,
+    "deduction": 7000000,
+    "baseLimit": 4000000
+   }
+  },
+  {
+   "inp": [
+    107300000,
+    11880000,
+    18650000,
+    16940000,
+    1870000,
+    10360000,
+    40000,
+    1
+   ],
+   "want": {
+    "threshold": 26825000,
+    "base": 6193500,
+    "additional": 4904000,
+    "deduction": 6000000,
+    "baseLimit": 3000000
+   }
+  },
+  {
+   "inp": [
+    141000000,
+    12990000,
+    16180000,
+    16570000,
+    2540000,
+    17880000,
+    15640000,
+    1
+   ],
+   "want": {
+    "threshold": 35250000,
+    "base": 3147000,
+    "additional": 12860000,
+    "deduction": 6000000,
+    "baseLimit": 3000000
+   }
+  },
+  {
+   "inp": [
+    127100000,
+    8590000,
+    4810000,
+    10350000,
+    1790000,
+    16620000,
+    3650000,
+    2
+   ],
+   "want": {
+    "threshold": 31775000,
+    "base": 0,
+    "additional": 5249000,
+    "deduction": 3000000,
+    "baseLimit": 3500000
+   }
+  },
+  {
+   "inp": [
+    42500000,
+    13000000,
+    2000000,
+    18800000,
+    17380000,
+    12350000,
+    12300000,
+    0
+   ],
+   "want": {
+    "threshold": 10625000,
+    "base": 6596250,
+    "additional": 15582000,
+    "deduction": 6000000,
+    "baseLimit": 3000000
+   }
+  },
+  {
+   "inp": [
+    104300000,
+    9170000,
+    14220000,
+    190000,
+    14980000,
+    6140000,
+    18470000,
+    2
+   ],
+   "want": {
+    "threshold": 26075000,
+    "base": 0,
+    "additional": 12991000,
+    "deduction": 3000000,
+    "baseLimit": 3500000
+   }
+  },
+  {
+   "inp": [
+    102800000,
+    16470000,
+    2540000,
+    19890000,
+    18470000,
+    8560000,
+    1920000,
+    2
+   ],
+   "want": {
+    "threshold": 25700000,
+    "base": 3960000,
+    "additional": 11388000,
+    "deduction": 6500000,
+    "baseLimit": 3500000
+   }
+  },
+  {
+   "inp": [
+    89700000,
+    16070000,
+    17770000,
+    14920000,
+    15100000,
+    8900000,
+    4810000,
+    2
+   ],
+   "want": {
+    "threshold": 22425000,
+    "base": 7900500,
+    "additional": 11043000,
+    "deduction": 6500000,
+    "baseLimit": 3500000
+   }
+  },
+  {
+   "inp": [
+    39600000,
+    15170000,
+    17580000,
+    330000,
+    18090000,
+    13620000,
+    11370000,
+    1
+   ],
+   "want": {
+    "threshold": 9900000,
+    "base": 6163500,
+    "additional": 16095000,
+    "deduction": 6500000,
+    "baseLimit": 3500000
+   }
+  },
+  {
+   "inp": [
+    26500000,
+    12630000,
+    3150000,
+    4160000,
+    5920000,
+    10180000,
+    7380000,
+    1
+   ],
+   "want": {
+    "threshold": 6625000,
+    "base": 3093750,
+    "additional": 8654000,
+    "deduction": 6093750,
+    "baseLimit": 3500000
+   }
+  },
+  {
+   "inp": [
+    56700000,
+    890000,
+    6400000,
+    10690000,
+    10280000,
+    10380000,
+    8850000,
+    0
+   ],
+   "want": {
+    "threshold": 14175000,
+    "base": 1141500,
+    "additional": 10919000,
+    "deduction": 4141500,
+    "baseLimit": 3000000
+   }
+  },
+  {
+   "inp": [
+    141600000,
+    18790000,
+    7640000,
+    18660000,
+    17640000,
+    14880000,
+    4150000,
+    0
+   ],
+   "want": {
+    "threshold": 35400000,
+    "base": 2907000,
+    "additional": 14253000,
+    "deduction": 5500000,
+    "baseLimit": 2500000
+   }
+  },
+  {
+   "inp": [
+    72100000,
+    14310000,
+    7480000,
+    13520000,
+    5270000,
+    11940000,
+    18970000,
+    2
+   ],
+   "want": {
+    "threshold": 18025000,
+    "base": 5185500,
+    "additional": 12575000,
+    "deduction": 6500000,
+    "baseLimit": 3500000
+   }
+  },
+  {
+   "inp": [
+    56300000,
+    19020000,
+    1510000,
+    10150000,
+    12320000,
+    7860000,
+    2510000,
+    0
+   ],
+   "want": {
+    "threshold": 14075000,
+    "base": 4239750,
+    "additional": 8825000,
+    "deduction": 6000000,
+    "baseLimit": 3000000
+   }
+  },
+  {
+   "inp": [
+    37400000,
+    7580000,
+    5390000,
+    11500000,
+    16170000,
+    12970000,
+    6820000,
+    0
+   ],
+   "want": {
+    "threshold": 9350000,
+    "base": 4536000,
+    "additional": 13702000,
+    "deduction": 6000000,
+    "baseLimit": 3000000
+   }
+  },
+  {
+   "inp": [
+    40700000,
+    1770000,
+    6660000,
+    8880000,
+    18690000,
+    1930000,
+    3270000,
+    0
+   ],
+   "want": {
+    "threshold": 10175000,
+    "base": 2140500,
+    "additional": 9229000,
+    "deduction": 5140500,
+    "baseLimit": 3000000
+   }
+  },
+  {
+   "inp": [
+    144500000,
+    17280000,
+    210000,
+    17500000,
+    19270000,
+    9600000,
+    11050000,
+    2
+   ],
+   "want": {
+    "threshold": 36125000,
+    "base": 0,
+    "additional": 14409000,
+    "deduction": 3000000,
+    "baseLimit": 3500000
+   }
+  },
+  {
+   "inp": [
+    53900000,
+    9440000,
+    1870000,
+    5620000,
+    16340000,
+    8330000,
+    7330000,
+    0
+   ],
+   "want": {
+    "threshold": 13475000,
+    "base": 1036500,
+    "additional": 12067000,
+    "deduction": 4036500,
+    "baseLimit": 3000000
+   }
+  },
+  {
+   "inp": [
+    59100000,
+    14810000,
+    10270000,
+    890000,
+    110000,
+    3150000,
+    9960000,
+    1
+   ],
+   "want": {
+    "threshold": 14775000,
+    "base": 3353250,
+    "additional": 4292000,
+    "deduction": 6353250,
+    "baseLimit": 3500000
+   }
+  },
+  {
+   "inp": [
+    65100000,
+    180000,
+    9050000,
+    1630000,
+    19930000,
+    7120000,
+    13000000,
+    1
+   ],
+   "want": {
+    "threshold": 16275000,
+    "base": 0,
+    "additional": 12554000,
+    "deduction": 3000000,
+    "baseLimit": 3500000
+   }
+  },
+  {
+   "inp": [
+    72600000,
+    1600000,
+    4960000,
+    12360000,
+    2740000,
+    5890000,
+    10500000,
+    0
+   ],
+   "want": {
+    "threshold": 18150000,
+    "base": 231000,
+    "additional": 6602000,
+    "deduction": 3231000,
+    "baseLimit": 2500000
+   }
+  },
+  {
+   "inp": [
+    30300000,
+    1580000,
+    2580000,
+    2150000,
+    13710000,
+    5150000,
+    16770000,
+    0
+   ],
+   "want": {
+    "threshold": 7575000,
+    "base": 0,
+    "additional": 12069000,
+    "deduction": 3000000,
+    "baseLimit": 3000000
+   }
+  },
+  {
+   "inp": [
+    53800000,
+    12950000,
+    820000,
+    7530000,
+    14520000,
+    19760000,
+    10400000,
+    1
+   ],
+   "want": {
+    "threshold": 13450000,
+    "base": 2355000,
+    "additional": 16832000,
+    "deduction": 5355000,
+    "baseLimit": 3500000
+   }
+  }
+ ],
+ "medical": [
+  {
+   "inp": [
+    62000000,
+    5900000,
+    0,
+    0,
+    0,
+    420000,
+    0
+   ],
+   "want": {
+    "threshold": 1860000,
+    "generalElig": 3620000,
+    "noLimitElig": 0,
+    "credit": 543000
+   }
+  },
+  {
+   "inp": [
+    62000000,
+    5900000,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "want": {
+    "threshold": 1860000,
+    "generalElig": 4040000,
+    "noLimitElig": 0,
+    "credit": 606000
+   }
+  },
+  {
+   "inp": [
+    30000000,
+    900000,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "want": {
+    "threshold": 900000,
+    "generalElig": 0,
+    "noLimitElig": 0,
+    "credit": 0
+   }
+  },
+  {
+   "inp": [
+    30000000,
+    15000000,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "want": {
+    "threshold": 900000,
+    "generalElig": 7000000,
+    "noLimitElig": 0,
+    "credit": 1050000
+   }
+  },
+  {
+   "inp": [
+    40000000,
+    20000000,
+    12000000,
+    1000000,
+    0,
+    0,
+    500000
+   ],
+   "want": {
+    "threshold": 1200000,
+    "generalElig": 5300000,
+    "noLimitElig": 12500000,
+    "credit": 2970000
+   }
+  },
+  {
+   "inp": [
+    80000000,
+    3000000,
+    1000000,
+    0,
+    500000,
+    0,
+    0
+   ],
+   "want": {
+    "threshold": 2400000,
+    "generalElig": 0,
+    "noLimitElig": 100000,
+    "credit": 115000
+   }
+  },
+  {
+   "inp": [
+    114800000,
+    450000,
+    450000,
+    0,
+    0,
+    140000,
+    0
+   ],
+   "want": {
+    "threshold": 3444000,
+    "generalElig": 0,
+    "noLimitElig": 0,
+    "credit": 0
+   }
+  },
+  {
+   "inp": [
+    30600000,
+    11350000,
+    3850000,
+    0,
+    0,
+    190000,
+    0
+   ],
+   "want": {
+    "threshold": 918000,
+    "generalElig": 6392000,
+    "noLimitElig": 3850000,
+    "credit": 1536300
+   }
+  },
+  {
+   "inp": [
+    38900000,
+    25450000,
+    25100000,
+    0,
+    0,
+    710000,
+    0
+   ],
+   "want": {
+    "threshold": 1167000,
+    "generalElig": 0,
+    "noLimitElig": 23573000,
+    "credit": 3535950
+   }
+  },
+  {
+   "inp": [
+    88600000,
+    3450000,
+    2600000,
+    0,
+    0,
+    250000,
+    0
+   ],
+   "want": {
+    "threshold": 2658000,
+    "generalElig": 0,
+    "noLimitElig": 542000,
+    "credit": 81300
+   }
+  },
+  {
+   "inp": [
+    47000000,
+    7200000,
+    1100000,
+    0,
+    0,
+    190000,
+    0
+   ],
+   "want": {
+    "threshold": 1410000,
+    "generalElig": 4500000,
+    "noLimitElig": 1100000,
+    "credit": 840000
+   }
+  },
+  {
+   "inp": [
+    25600000,
+    26600000,
+    25950000,
+    0,
+    0,
+    610000,
+    0
+   ],
+   "want": {
+    "threshold": 768000,
+    "generalElig": 0,
+    "noLimitElig": 25222000,
+    "credit": 3783300
+   }
+  },
+  {
+   "inp": [
+    27300000,
+    22200000,
+    5850000,
+    0,
+    0,
+    130000,
+    0
+   ],
+   "want": {
+    "threshold": 819000,
+    "generalElig": 7000000,
+    "noLimitElig": 5850000,
+    "credit": 1927500
+   }
+  },
+  {
+   "inp": [
+    85500000,
+    12600000,
+    8800000,
+    0,
+    0,
+    710000,
+    0
+   ],
+   "want": {
+    "threshold": 2565000,
+    "generalElig": 525000,
+    "noLimitElig": 8800000,
+    "credit": 1398750
+   }
+  },
+  {
+   "inp": [
+    29400000,
+    19500000,
+    3700000,
+    0,
+    0,
+    510000,
+    0
+   ],
+   "want": {
+    "threshold": 882000,
+    "generalElig": 7000000,
+    "noLimitElig": 3700000,
+    "credit": 1605000
+   }
+  },
+  {
+   "inp": [
+    79500000,
+    6900000,
+    4150000,
+    0,
+    0,
+    50000,
+    0
+   ],
+   "want": {
+    "threshold": 2385000,
+    "generalElig": 315000,
+    "noLimitElig": 4150000,
+    "credit": 669750
+   }
+  },
+  {
+   "inp": [
+    116400000,
+    8700000,
+    7950000,
+    0,
+    0,
+    0,
+    0
+   ],
+   "want": {
+    "threshold": 3492000,
+    "generalElig": 0,
+    "noLimitElig": 5208000,
+    "credit": 781200
+   }
+  },
+  {
+   "inp": [
+    37600000,
+    15950000,
+    15550000,
+    0,
+    0,
+    430000,
+    0
+   ],
+   "want": {
+    "threshold": 1128000,
+    "generalElig": 0,
+    "noLimitElig": 14392000,
+    "credit": 2158800
+   }
+  },
+  {
+   "inp": [
+    64700000,
+    2450000,
+    2000000,
+    0,
+    0,
+    360000,
+    0
+   ],
+   "want": {
+    "threshold": 1941000,
+    "generalElig": 0,
+    "noLimitElig": 149000,
+    "credit": 22350
+   }
+  },
+  {
+   "inp": [
+    31600000,
+    7850000,
+    2050000,
+    0,
+    0,
+    680000,
+    0
+   ],
+   "want": {
+    "threshold": 948000,
+    "generalElig": 4172000,
+    "noLimitElig": 2050000,
+    "credit": 933300
+   }
+  },
+  {
+   "inp": [
+    49800000,
+    8600000,
+    4800000,
+    0,
+    0,
+    430000,
+    0
+   ],
+   "want": {
+    "threshold": 1494000,
+    "generalElig": 1876000,
+    "noLimitElig": 4800000,
+    "credit": 1001400
+   }
+  },
+  {
+   "inp": [
+    73400000,
+    22050000,
+    19300000,
+    0,
+    0,
+    920000,
+    0
+   ],
+   "want": {
+    "threshold": 2202000,
+    "generalElig": 0,
+    "noLimitElig": 18928000,
+    "credit": 2839200
+   }
+  },
+  {
+   "inp": [
+    69900000,
+    26600000,
+    2200000,
+    0,
+    0,
+    870000,
+    0
+   ],
+   "want": {
+    "threshold": 2097000,
+    "generalElig": 7000000,
+    "noLimitElig": 2200000,
+    "credit": 1380000
+   }
+  },
+  {
+   "inp": [
+    37900000,
+    12950000,
+    2550000,
+    0,
+    0,
+    130000,
+    0
+   ],
+   "want": {
+    "threshold": 1137000,
+    "generalElig": 7000000,
+    "noLimitElig": 2550000,
+    "credit": 1432500
+   }
+  },
+  {
+   "inp": [
+    101000000,
+    13300000,
+    10100000,
+    0,
+    0,
+    530000,
+    0
+   ],
+   "want": {
+    "threshold": 3030000,
+    "generalElig": 0,
+    "noLimitElig": 9740000,
+    "credit": 1461000
+   }
+  },
+  {
+   "inp": [
+    39100000,
+    19400000,
+    2800000,
+    0,
+    0,
+    130000,
+    0
+   ],
+   "want": {
+    "threshold": 1173000,
+    "generalElig": 7000000,
+    "noLimitElig": 2800000,
+    "credit": 1470000
+   }
+  },
+  {
+   "inp": [
+    104100000,
+    4950000,
+    4200000,
+    0,
+    0,
+    350000,
+    0
+   ],
+   "want": {
+    "threshold": 3123000,
+    "generalElig": 0,
+    "noLimitElig": 1477000,
+    "credit": 221550
+   }
+  },
+  {
+   "inp": [
+    30000000,
+    13400000,
+    3250000,
+    0,
+    0,
+    620000,
+    0
+   ],
+   "want": {
+    "threshold": 900000,
+    "generalElig": 7000000,
+    "noLimitElig": 3250000,
+    "credit": 1537500
+   }
+  },
+  {
+   "inp": [
+    76800000,
+    15900000,
+    13300000,
+    0,
+    0,
+    590000,
+    0
+   ],
+   "want": {
+    "threshold": 2304000,
+    "generalElig": 0,
+    "noLimitElig": 13006000,
+    "credit": 1950900
+   }
+  },
+  {
+   "inp": [
+    59000000,
+    22850000,
+    400000,
+    0,
+    0,
+    480000,
+    0
+   ],
+   "want": {
+    "threshold": 1770000,
+    "generalElig": 7000000,
+    "noLimitElig": 400000,
+    "credit": 1110000
+   }
+  },
+  {
+   "inp": [
+    89800000,
+    27550000,
+    11350000,
+    0,
+    0,
+    280000,
+    0
+   ],
+   "want": {
+    "threshold": 2694000,
+    "generalElig": 7000000,
+    "noLimitElig": 11350000,
+    "credit": 2752500
+   }
+  },
+  {
+   "inp": [
+    47700000,
+    1300000,
+    850000,
+    0,
+    0,
+    830000,
+    0
+   ],
+   "want": {
+    "threshold": 1431000,
+    "generalElig": 0,
+    "noLimitElig": 0,
+    "credit": 0
+   }
+  },
+  {
+   "inp": [
+    55400000,
+    10300000,
+    8800000,
+    0,
+    0,
+    480000,
+    0
+   ],
+   "want": {
+    "threshold": 1662000,
+    "generalElig": 0,
+    "noLimitElig": 8158000,
+    "credit": 1223700
+   }
+  },
+  {
+   "inp": [
+    90100000,
+    2000000,
+    450000,
+    0,
+    0,
+    700000,
+    0
+   ],
+   "want": {
+    "threshold": 2703000,
+    "generalElig": 0,
+    "noLimitElig": 0,
+    "credit": 0
+   }
+  },
+  {
+   "inp": [
+    85200000,
+    22200000,
+    4100000,
+    0,
+    0,
+    740000,
+    0
+   ],
+   "want": {
+    "threshold": 2556000,
+    "generalElig": 7000000,
+    "noLimitElig": 4100000,
+    "credit": 1665000
+   }
+  },
+  {
+   "inp": [
+    99900000,
+    3650000,
+    250000,
+    0,
+    0,
+    740000,
+    0
+   ],
+   "want": {
+    "threshold": 2997000,
+    "generalElig": 0,
+    "noLimitElig": 0,
+    "credit": 0
+   }
+  },
+  {
+   "inp": [
+    70800000,
+    10750000,
+    1600000,
+    0,
+    0,
+    950000,
+    0
+   ],
+   "want": {
+    "threshold": 2124000,
+    "generalElig": 6076000,
+    "noLimitElig": 1600000,
+    "credit": 1151400
+   }
+  },
+  {
+   "inp": [
+    22900000,
+    10100000,
+    4400000,
+    0,
+    0,
+    590000,
+    0
+   ],
+   "want": {
+    "threshold": 687000,
+    "generalElig": 4423000,
+    "noLimitElig": 4400000,
+    "credit": 1323450
+   }
+  },
+  {
+   "inp": [
+    39700000,
+    11200000,
+    6350000,
+    0,
+    0,
+    20000,
+    0
+   ],
+   "want": {
+    "threshold": 1191000,
+    "generalElig": 3639000,
+    "noLimitElig": 6350000,
+    "credit": 1498350
+   }
+  },
+  {
+   "inp": [
+    100100000,
+    1400000,
+    200000,
+    0,
+    0,
+    730000,
+    0
+   ],
+   "want": {
+    "threshold": 3003000,
+    "generalElig": 0,
+    "noLimitElig": 0,
+    "credit": 0
+   }
+  },
+  {
+   "inp": [
+    97600000,
+    1000000,
+    200000,
+    0,
+    0,
+    150000,
+    0
+   ],
+   "want": {
+    "threshold": 2928000,
+    "generalElig": 0,
+    "noLimitElig": 0,
+    "credit": 0
+   }
+  },
+  {
+   "inp": [
+    39800000,
+    18200000,
+    200000,
+    0,
+    0,
+    560000,
+    0
+   ],
+   "want": {
+    "threshold": 1194000,
+    "generalElig": 7000000,
+    "noLimitElig": 200000,
+    "credit": 1080000
+   }
+  },
+  {
+   "inp": [
+    107200000,
+    10300000,
+    5700000,
+    0,
+    0,
+    350000,
+    0
+   ],
+   "want": {
+    "threshold": 3216000,
+    "generalElig": 1034000,
+    "noLimitElig": 5700000,
+    "credit": 1010100
+   }
+  },
+  {
+   "inp": [
+    63800000,
+    19450000,
+    13000000,
+    0,
+    0,
+    510000,
+    0
+   ],
+   "want": {
+    "threshold": 1914000,
+    "generalElig": 4026000,
+    "noLimitElig": 13000000,
+    "credit": 2553900
+   }
+  },
+  {
+   "inp": [
+    75200000,
+    29800000,
+    21950000,
+    0,
+    0,
+    710000,
+    0
+   ],
+   "want": {
+    "threshold": 2256000,
+    "generalElig": 4884000,
+    "noLimitElig": 21950000,
+    "credit": 4025100
+   }
+  },
+  {
+   "inp": [
+    37200000,
+    6600000,
+    4800000,
+    0,
+    0,
+    260000,
+    0
+   ],
+   "want": {
+    "threshold": 1116000,
+    "generalElig": 424000,
+    "noLimitElig": 4800000,
+    "credit": 783600
+   }
+  }
+ ],
+ "rent": [
+  {
+   "inp": [
+    62000000,
+    49150000,
+    9600000
+   ],
+   "want": {
+    "eligible": 9600000,
+    "rate": 0.15,
+    "credit": 1440000
+   }
+  },
+  {
+   "inp": [
+    55000000,
+    40000000,
+    9600000
+   ],
+   "want": {
+    "eligible": 9600000,
+    "rate": 0.17,
+    "credit": 1632000
+   }
+  },
+  {
+   "inp": [
+    55000001,
+    40000000,
+    9600000
+   ],
+   "want": {
+    "eligible": 9600000,
+    "rate": 0.15,
+    "credit": 1440000
+   }
+  },
+  {
+   "inp": [
+    50000000,
+    45000001,
+    12000000
+   ],
+   "want": {
+    "eligible": 10000000,
+    "rate": 0.15,
+    "credit": 1500000
+   }
+  },
+  {
+   "inp": [
+    80000001,
+    40000000,
+    9600000
+   ],
+   "want": {
+    "eligible": 9600000,
+    "rate": 0,
+    "credit": 0
+   }
+  },
+  {
+   "inp": [
+    30000000,
+    20000000,
+    6600000
+   ],
+   "want": {
+    "eligible": 6600000,
+    "rate": 0.17,
+    "credit": 1122000
+   }
+  },
+  {
+   "inp": [
+    90000000,
+    50000000,
+    12000000
+   ],
+   "want": {
+    "eligible": 10000000,
+    "rate": 0,
+    "credit": 0
+   }
+  }
+ ],
+ "hometown": [],
+ "child": [
+  {
+   "inp": 0,
+   "want": 0
+  },
+  {
+   "inp": 1,
+   "want": 250000
+  },
+  {
+   "inp": 2,
+   "want": 550000
+  },
+  {
+   "inp": 3,
+   "want": 950000
+  },
+  {
+   "inp": 4,
+   "want": 1350000
+  },
+  {
+   "inp": 5,
+   "want": 1750000
+  }
+ ],
+ "hometownAll": [
+  {
+   "inp": 0,
+   "want": 0
+  },
+  {
+   "inp": 1,
+   "want": 1
+  },
+  {
+   "inp": 100000,
+   "want": 100000
+  },
+  {
+   "inp": 100001,
+   "want": 100000
+  },
+  {
+   "inp": 150000,
+   "want": 122000
+  },
+  {
+   "inp": 200000,
+   "want": 144000
+  },
+  {
+   "inp": 200001,
+   "want": 144000
+  },
+  {
+   "inp": 300000,
+   "want": 160500
+  },
+  {
+   "inp": 500000,
+   "want": 193500
+  },
+  {
+   "inp": 1000000,
+   "want": 276000
+  },
+  {
+   "inp": 2000000,
+   "want": 441000
+  }
+ ],
+ "compute": [
+  {
+   "inp": {
+    "grossSalary": 62000000,
+    "dependents": 2,
+    "nationalPension": 2790000,
+    "card": {
+     "credit": 12000000,
+     "check": 6000000,
+     "cash": 1500000,
+     "market": 1200000,
+     "transit": 900000,
+     "culture": 600000
+    },
+    "pensionSaving": 9000000,
+    "insurancePremium": 1000000,
+    "medical": {
+     "total": 5900000,
+     "reimbursed": 420000
+    },
+    "rentMonthly": 550000,
+    "children": [
+     {
+      "birthYear": 2014
+     },
+     {
+      "birthYear": 2018
+     }
+    ],
+    "prepaidTax": 1020000
+   },
+   "want": {
+    "earnedDeduction": 12850000,
+    "earnedIncome": 49150000,
+    "totalDeduction": 9510000,
+    "taxBase": 39640000,
+    "calcTax": 4686000,
+    "totalCredit": 3283000,
+    "determined": 1403000,
+    "settle": 383000,
+    "cardDeduction": 2220000,
+    "medicalCredit": 543000,
+    "rentCredit": 990000,
+    "childCount": 1,
+    "specialSum": 2373000
+   }
+  },
+  {
+   "inp": {
+    "grossSalary": 42000000,
+    "dependents": 1,
+    "nationalPension": 1890000,
+    "pensionSaving": 0,
+    "insurancePremium": 0,
+    "prepaidTax": 900000
+   },
+   "want": {
+    "earnedDeduction": 11550000,
+    "earnedIncome": 30450000,
+    "totalDeduction": 4890000,
+    "taxBase": 25560000,
+    "calcTax": 2574000,
+    "totalCredit": 790000,
+    "determined": 1784000,
+    "settle": 884000,
+    "cardDeduction": 0,
+    "medicalCredit": 0,
+    "rentCredit": 0,
+    "childCount": 0,
+    "specialSum": 0
+   }
+  },
+  {
+   "inp": {
+    "grossSalary": 33000000,
+    "dependents": 0,
+    "nationalPension": 1485000,
+    "pensionSaving": 3000000,
+    "prepaidTax": 0
+   },
+   "want": {
+    "earnedDeduction": 10200000,
+    "earnedIncome": 22800000,
+    "totalDeduction": 2985000,
+    "taxBase": 19815000,
+    "calcTax": 1712250,
+    "totalCredit": 1190000,
+    "determined": 522250,
+    "settle": 522250,
+    "cardDeduction": 0,
+    "medicalCredit": 0,
+    "rentCredit": 0,
+    "childCount": 0,
+    "specialSum": 450000
+   }
+  },
+  {
+   "inp": {
+    "grossSalary": 70000000,
+    "dependents": 3,
+    "nationalPension": 3150000,
+    "pensionSaving": 6000000,
+    "irp": 3000000,
+    "insurancePremium": 1500000,
+    "medical": {
+     "total": 9000000,
+     "noLimit": 0,
+     "reimbursed": 500000
+    },
+    "rentAmount": 12000000,
+    "children": [
+     {
+      "birthYear": 2010
+     },
+     {
+      "birthYear": 2012
+     }
+    ],
+    "prepaidTax": 2000000
+   },
+   "want": {
+    "earnedDeduction": 13250000,
+    "earnedIncome": 56750000,
+    "totalDeduction": 9150000,
+    "taxBase": 47600000,
+    "calcTax": 5880000,
+    "totalCredit": 4870000,
+    "determined": 1010000,
+    "settle": -990000,
+    "cardDeduction": 0,
+    "medicalCredit": 960000,
+    "rentCredit": 1500000,
+    "childCount": 2,
+    "specialSum": 3660000
+   }
+  },
+  {
+   "inp": {
+    "grossSalary": 112500000,
+    "dependents": 2,
+    "nationalPension": 5062500,
+    "card": {
+     "credit": 100000,
+     "check": 11400000,
+     "cash": 2350000,
+     "market": 1650000,
+     "transit": 600000,
+     "culture": 800000
+    },
+    "pensionSaving": 0,
+    "irp": 1500000,
+    "insurancePremium": 1000000,
+    "medical": {
+     "total": 5200000,
+     "noLimit": 0,
+     "reimbursed": 150000
+    },
+    "rentAmount": 12000000,
+    "children": [
+     {
+      "birthYear": 2011
+     },
+     {
+      "birthYear": 2005
+     },
+     {
+      "birthYear": 2020
+     }
+    ],
+    "prepaidTax": 2100000
+   },
+   "want": {
+    "earnedDeduction": 15000000,
+    "earnedIncome": 97500000,
+    "totalDeduction": 9562500,
+    "taxBase": 87937500,
+    "calcTax": 15345000,
+    "totalCredit": 1301250,
+    "determined": 14043750,
+    "settle": 11943750,
+    "cardDeduction": 0,
+    "medicalCredit": 251250,
+    "rentCredit": 0,
+    "childCount": 1,
+    "specialSum": 551250
+   }
+  },
+  {
+   "inp": {
+    "grossSalary": 70000000,
+    "dependents": 0,
+    "nationalPension": 3150000,
+    "card": {
+     "credit": 20900000,
+     "check": 9600000,
+     "cash": 1400000,
+     "market": 700000,
+     "transit": 650000,
+     "culture": 800000
+    },
+    "pensionSaving": 6000000,
+    "irp": 3000000,
+    "insurancePremium": 500000,
+    "medical": {
+     "total": 5100000,
+     "noLimit": 0,
+     "reimbursed": 0
+    },
+    "rentAmount": 9600000,
+    "children": [
+     {
+      "birthYear": 2019
+     }
+    ],
+    "prepaidTax": 1200000
+   },
+   "want": {
+    "earnedDeduction": 13250000,
+    "earnedIncome": 56750000,
+    "totalDeduction": 8930000,
+    "taxBase": 47820000,
+    "calcTax": 5913000,
+    "totalCredit": 3690000,
+    "determined": 2223000,
+    "settle": 1023000,
+    "cardDeduction": 4280000,
+    "medicalCredit": 450000,
+    "rentCredit": 1440000,
+    "childCount": 0,
+    "specialSum": 3030000
+   }
+  },
+  {
+   "inp": {
+    "grossSalary": 46000000,
+    "dependents": 3,
+    "nationalPension": 2070000,
+    "card": {
+     "credit": 4900000,
+     "check": 1500000,
+     "cash": 500000,
+     "market": 200000,
+     "transit": 1850000,
+     "culture": 950000
+    },
+    "pensionSaving": 0,
+    "irp": 3000000,
+    "insurancePremium": 0,
+    "medical": {
+     "total": 8000000,
+     "noLimit": 0,
+     "reimbursed": 300000
+    },
+    "rentAmount": 7200000,
+    "children": [
+     {
+      "birthYear": 2004
+     },
+     {
+      "birthYear": 2004
+     }
+    ],
+    "prepaidTax": 900000
+   },
+   "want": {
+    "earnedDeduction": 12050000,
+    "earnedIncome": 33950000,
+    "totalDeduction": 8070000,
+    "taxBase": 25880000,
+    "calcTax": 2622000,
+    "totalCredit": 3282000,
+    "determined": 0,
+    "settle": -900000,
+    "cardDeduction": 0,
+    "medicalCredit": 948000,
+    "rentCredit": 1224000,
+    "childCount": 0,
+    "specialSum": 2622000
+   }
+  },
+  {
+   "inp": {
+    "grossSalary": 64000000,
+    "dependents": 0,
+    "nationalPension": 2880000,
+    "card": {
+     "credit": 20500000,
+     "check": 11900000,
+     "cash": 1550000,
+     "market": 2150000,
+     "transit": 1150000,
+     "culture": 200000
+    },
+    "pensionSaving": 7500000,
+    "irp": 0,
+    "insurancePremium": 1000000,
+    "medical": {
+     "total": 6800000,
+     "noLimit": 0,
+     "reimbursed": 200000
+    },
+    "rentAmount": 0,
+    "children": [
+     {
+      "birthYear": 2011
+     },
+     {
+      "birthYear": 2015
+     },
+     {
+      "birthYear": 2016
+     }
+    ],
+    "prepaidTax": 2500000
+   },
+   "want": {
+    "earnedDeduction": 12950000,
+    "earnedIncome": 51050000,
+    "totalDeduction": 9760000,
+    "taxBase": 41290000,
+    "calcTax": 4933500,
+    "totalCredit": 3152000,
+    "determined": 1781500,
+    "settle": -718500,
+    "cardDeduction": 5380000,
+    "medicalCredit": 702000,
+    "rentCredit": 0,
+    "childCount": 3,
+    "specialSum": 1542000
+   }
+  },
+  {
+   "inp": {
+    "grossSalary": 60500000,
+    "dependents": 0,
+    "nationalPension": 2722500,
+    "card": {
+     "credit": 1300000,
+     "check": 9300000,
+     "cash": 650000,
+     "market": 2650000,
+     "transit": 1050000,
+     "culture": 1200000
+    },
+    "pensionSaving": 0,
+    "irp": 1500000,
+    "insurancePremium": 500000,
+    "medical": {
+     "total": 6800000,
+     "noLimit": 0,
+     "reimbursed": 50000
+    },
+    "rentAmount": 7200000,
+    "children": [
+     {
+      "birthYear": 2015
+     },
+     {
+      "birthYear": 2007
+     }
+    ],
+    "prepaidTax": 100000
+   },
+   "want": {
+    "earnedDeduction": 12775000,
+    "earnedIncome": 47725000,
+    "totalDeduction": 4530000,
+    "taxBase": 43195000,
+    "calcTax": 5219250,
+    "totalCredit": 3270250,
+    "determined": 1949000,
+    "settle": 1849000,
+    "cardDeduction": 307500,
+    "medicalCredit": 740250,
+    "rentCredit": 1080000,
+    "childCount": 2,
+    "specialSum": 2060250
+   }
+  },
+  {
+   "inp": {
+    "grossSalary": 106500000,
+    "dependents": 2,
+    "nationalPension": 4792500,
+    "card": {
+     "credit": 7000000,
+     "check": 6900000,
+     "cash": 2400000,
+     "market": 2800000,
+     "transit": 1600000,
+     "culture": 1000000
+    },
+    "pensionSaving": 6000000,
+    "irp": 1500000,
+    "insurancePremium": 0,
+    "medical": {
+     "total": 8500000,
+     "noLimit": 0,
+     "reimbursed": 250000
+    },
+    "rentAmount": 9600000,
+    "children": [],
+    "prepaidTax": 1200000
+   },
+   "want": {
+    "earnedDeduction": 14880000,
+    "earnedIncome": 91620000,
+    "totalDeduction": 9292500,
+    "taxBase": 82327500,
+    "calcTax": 13998600,
+    "totalCredit": 2158250,
+    "determined": 11840350,
+    "settle": 10640350,
+    "cardDeduction": 0,
+    "medicalCredit": 758250,
+    "rentCredit": 0,
+    "childCount": 0,
+    "specialSum": 1658250
+   }
+  },
+  {
+   "inp": {
+    "grossSalary": 52000000,
+    "dependents": 2,
+    "nationalPension": 2340000,
+    "card": {
+     "credit": 7500000,
+     "check": 7100000,
+     "cash": 1950000,
+     "market": 2250000,
+     "transit": 1300000,
+     "culture": 200000
+    },
+    "pensionSaving": 7500000,
+    "irp": 3000000,
+    "insurancePremium": 0,
+    "medical": {
+     "total": 3600000,
+     "noLimit": 0,
+     "reimbursed": 250000
+    },
+    "rentAmount": 7200000,
+    "children": [
+     {
+      "birthYear": 2012
+     }
+    ],
+    "prepaidTax": 900000
+   },
+   "want": {
+    "earnedDeduction": 12350000,
+    "earnedIncome": 39650000,
+    "totalDeduction": 9385000,
+    "taxBase": 30265000,
+    "calcTax": 3279750,
+    "totalCredit": 3752500,
+    "determined": 0,
+    "settle": -900000,
+    "cardDeduction": 2545000,
+    "medicalCredit": 268500,
+    "rentCredit": 1224000,
+    "childCount": 1,
+    "specialSum": 2842500
+   }
+  },
+  {
+   "inp": {
+    "grossSalary": 56000000,
+    "dependents": 1,
+    "nationalPension": 2520000,
+    "card": {
+     "credit": 13500000,
+     "check": 9100000,
+     "cash": 2900000,
+     "market": 2600000,
+     "transit": 1100000,
+     "culture": 1300000
+    },
+    "pensionSaving": 6000000,
+    "irp": 1500000,
+    "insurancePremium": 0,
+    "medical": {
+     "total": 9000000,
+     "noLimit": 0,
+     "reimbursed": 400000
+    },
+    "rentAmount": 7200000,
+    "children": [],
+    "prepaidTax": 800000
+   },
+   "want": {
+    "earnedDeduction": 12550000,
+    "earnedIncome": 43450000,
+    "totalDeduction": 10390000,
+    "taxBase": 33060000,
+    "calcTax": 3699000,
+    "totalCredit": 3903000,
+    "determined": 0,
+    "settle": -800000,
+    "cardDeduction": 4870000,
+    "medicalCredit": 1038000,
+    "rentCredit": 1080000,
+    "childCount": 0,
+    "specialSum": 3243000
+   }
+  },
+  {
+   "inp": {
+    "grossSalary": 24500000,
+    "dependents": 0,
+    "nationalPension": 1102500,
+    "card": {
+     "credit": 15700000,
+     "check": 10000000,
+     "cash": 2650000,
+     "market": 600000,
+     "transit": 350000,
+     "culture": 50000
+    },
+    "pensionSaving": 0,
+    "irp": 1500000,
+    "insurancePremium": 0,
+    "medical": {
+     "total": 11800000,
+     "noLimit": 0,
+     "reimbursed": 200000
+    },
+    "rentAmount": 9600000,
+    "children": [
+     {
+      "birthYear": 2005
+     },
+     {
+      "birthYear": 2019
+     }
+    ],
+    "prepaidTax": 2400000
+   },
+   "want": {
+    "earnedDeduction": 8925000,
+    "earnedIncome": 15575000,
+    "totalDeduction": 6997500,
+    "taxBase": 8577500,
+    "calcTax": 514650,
+    "totalCredit": 3190058,
+    "determined": 0,
+    "settle": -2400000,
+    "cardDeduction": 4395000,
+    "medicalCredit": 1050000,
+    "rentCredit": 1632000,
+    "childCount": 0,
+    "specialSum": 2907000
+   }
+  },
+  {
+   "inp": {
+    "grossSalary": 71000000,
+    "dependents": 3,
+    "nationalPension": 3195000,
+    "card": {
+     "credit": 2800000,
+     "check": 2700000,
+     "cash": 1800000,
+     "market": 1950000,
+     "transit": 1500000,
+     "culture": 450000
+    },
+    "pensionSaving": 0,
+    "irp": 1500000,
+    "insurancePremium": 1000000,
+    "medical": {
+     "total": 8900000,
+     "noLimit": 0,
+     "reimbursed": 350000
+    },
+    "rentAmount": 7200000,
+    "children": [],
+    "prepaidTax": 100000
+   },
+   "want": {
+    "earnedDeduction": 13300000,
+    "earnedIncome": 57700000,
+    "totalDeduction": 9195000,
+    "taxBase": 48505000,
+    "calcTax": 6015750,
+    "totalCredit": 2843000,
+    "determined": 3172750,
+    "settle": 3072750,
+    "cardDeduction": 0,
+    "medicalCredit": 963000,
+    "rentCredit": 1080000,
+    "childCount": 0,
+    "specialSum": 2343000
+   }
+  },
+  {
+   "inp": {
+    "grossSalary": 114500000,
+    "dependents": 1,
+    "nationalPension": 5152500,
+    "card": {
+     "credit": 5800000,
+     "check": 14800000,
+     "cash": 2450000,
+     "market": 2350000,
+     "transit": 1550000,
+     "culture": 600000
+    },
+    "pensionSaving": 6000000,
+    "irp": 0,
+    "insurancePremium": 1000000,
+    "medical": {
+     "total": 5900000,
+     "noLimit": 0,
+     "reimbursed": 150000
+    },
+    "rentAmount": 0,
+    "children": [],
+    "prepaidTax": 1800000
+   },
+   "want": {
+    "earnedDeduction": 15040000,
+    "earnedIncome": 99460000,
+    "totalDeduction": 8152500,
+    "taxBase": 91307500,
+    "calcTax": 16517625,
+    "totalCredit": 1687250,
+    "determined": 14830375,
+    "settle": 13030375,
+    "cardDeduction": 0,
+    "medicalCredit": 347250,
+    "rentCredit": 0,
+    "childCount": 0,
+    "specialSum": 1187250
+   }
+  },
+  {
+   "inp": {
+    "grossSalary": 99000000,
+    "dependents": 3,
+    "nationalPension": 4455000,
+    "card": {
+     "credit": 18300000,
+     "check": 11500000,
+     "cash": 1000000,
+     "market": 2850000,
+     "transit": 750000,
+     "culture": 1200000
+    },
+    "pensionSaving": 0,
+    "irp": 1500000,
+    "insurancePremium": 1000000,
+    "medical": {
+     "total": 9300000,
+     "noLimit": 0,
+     "reimbursed": 200000
+    },
+    "rentAmount": 12000000,
+    "children": [
+     {
+      "birthYear": 2016
+     },
+     {
+      "birthYear": 2018
+     },
+     {
+      "birthYear": 2004
+     }
+    ],
+    "prepaidTax": 1100000
+   },
+   "want": {
+    "earnedDeduction": 14700000,
+    "earnedIncome": 84300000,
+    "totalDeduction": 14070000,
+    "taxBase": 70230000,
+    "calcTax": 11095200,
+    "totalCredit": 1969500,
+    "determined": 9125700,
+    "settle": 8025700,
+    "cardDeduction": 3615000,
+    "medicalCredit": 919500,
+    "rentCredit": 0,
+    "childCount": 1,
+    "specialSum": 1219500
+   }
+  },
+  {
+   "inp": {
+    "grossSalary": 110500000,
+    "dependents": 0,
+    "nationalPension": 4972500,
+    "card": {
+     "credit": 900000,
+     "check": 8500000,
+     "cash": 2950000,
+     "market": 1850000,
+     "transit": 1150000,
+     "culture": 1450000
+    },
+    "pensionSaving": 7500000,
+    "irp": 1500000,
+    "insurancePremium": 1500000,
+    "medical": {
+     "total": 8800000,
+     "noLimit": 0,
+     "reimbursed": 350000
+    },
+    "rentAmount": 9600000,
+    "children": [
+     {
+      "birthYear": 2013
+     },
+     {
+      "birthYear": 2017
+     }
+    ],
+    "prepaidTax": 2800000
+   },
+   "want": {
+    "earnedDeduction": 14960000,
+    "earnedIncome": 95540000,
+    "totalDeduction": 6472500,
+    "taxBase": 89067500,
+    "calcTax": 15733625,
+    "totalCredit": 2540250,
+    "determined": 13193375,
+    "settle": 10393375,
+    "cardDeduction": 0,
+    "medicalCredit": 770250,
+    "rentCredit": 0,
+    "childCount": 1,
+    "specialSum": 1790250
+   }
+  },
+  {
+   "inp": {
+    "grossSalary": 57000000,
+    "dependents": 2,
+    "nationalPension": 2565000,
+    "card": {
+     "credit": 3200000,
+     "check": 6500000,
+     "cash": 700000,
+     "market": 2700000,
+     "transit": 1700000,
+     "culture": 850000
+    },
+    "pensionSaving": 3000000,
+    "irp": 3000000,
+    "insurancePremium": 500000,
+    "medical": {
+     "total": 4500000,
+     "noLimit": 0,
+     "reimbursed": 400000
+    },
+    "rentAmount": 12000000,
+    "children": [],
+    "prepaidTax": 1400000
+   },
+   "want": {
+    "earnedDeduction": 12600000,
+    "earnedIncome": 44400000,
+    "totalDeduction": 7540000,
+    "taxBase": 36860000,
+    "calcTax": 4269000,
+    "totalCredit": 3478500,
+    "determined": 790500,
+    "settle": -609500,
+    "cardDeduction": 475000,
+    "medicalCredit": 358500,
+    "rentCredit": 1500000,
+    "childCount": 0,
+    "specialSum": 2818500
+   }
+  },
+  {
+   "inp": {
+    "grossSalary": 37000000,
+    "dependents": 1,
+    "nationalPension": 1665000,
+    "card": {
+     "credit": 200000,
+     "check": 7300000,
+     "cash": 800000,
+     "market": 1600000,
+     "transit": 650000,
+     "culture": 950000
+    },
+    "pensionSaving": 3000000,
+    "irp": 1500000,
+    "insurancePremium": 1500000,
+    "medical": {
+     "total": 11900000,
+     "noLimit": 0,
+     "reimbursed": 100000
+    },
+    "rentAmount": 9600000,
+    "children": [
+     {
+      "birthYear": 2011
+     }
+    ],
+    "prepaidTax": 300000
+   },
+   "want": {
+    "earnedDeduction": 10800000,
+    "earnedIncome": 26200000,
+    "totalDeduction": 5470000,
+    "taxBase": 20730000,
+    "calcTax": 1849500,
+    "totalCredit": 4387000,
+    "determined": 0,
+    "settle": -300000,
+    "cardDeduction": 805000,
+    "medicalCredit": 1050000,
+    "rentCredit": 1632000,
+    "childCount": 1,
+    "specialSum": 3477000
+   }
+  },
+  {
+   "inp": {
+    "grossSalary": 95500000,
+    "dependents": 0,
+    "nationalPension": 4297500,
+    "card": {
+     "credit": 13600000,
+     "check": 2900000,
+     "cash": 250000,
+     "market": 1500000,
+     "transit": 600000,
+     "culture": 100000
+    },
+    "pensionSaving": 6000000,
+    "irp": 0,
+    "insurancePremium": 1000000,
+    "medical": {
+     "total": 11700000,
+     "noLimit": 0,
+     "reimbursed": 50000
+    },
+    "rentAmount": 0,
+    "children": [
+     {
+      "birthYear": 2007
+     },
+     {
+      "birthYear": 2006
+     }
+    ],
+    "prepaidTax": 400000
+   },
+   "want": {
+    "earnedDeduction": 14525000,
+    "earnedIncome": 80975000,
+    "totalDeduction": 5797500,
+    "taxBase": 75177500,
+    "calcTax": 12282600,
+    "totalCredit": 2940000,
+    "determined": 9342600,
+    "settle": 8942600,
+    "cardDeduction": 0,
+    "medicalCredit": 1050000,
+    "rentCredit": 0,
+    "childCount": 2,
+    "specialSum": 1890000
+   }
+  },
+  {
+   "inp": {
+    "grossSalary": 74500000,
+    "dependents": 0,
+    "nationalPension": 3352500,
+    "card": {
+     "credit": 18900000,
+     "check": 3800000,
+     "cash": 650000,
+     "market": 500000,
+     "transit": 1450000,
+     "culture": 200000
+    },
+    "pensionSaving": 3000000,
+    "irp": 1500000,
+    "insurancePremium": 0,
+    "medical": {
+     "total": 5800000,
+     "noLimit": 0,
+     "reimbursed": 400000
+    },
+    "rentAmount": 7200000,
+    "children": [],
+    "prepaidTax": 0
+   },
+   "want": {
+    "earnedDeduction": 13475000,
+    "earnedIncome": 61025000,
+    "totalDeduction": 7068750,
+    "taxBase": 53956250,
+    "calcTax": 7189500,
+    "totalCredit": 2594750,
+    "determined": 4594750,
+    "settle": 4594750,
+    "cardDeduction": 2216250,
+    "medicalCredit": 474750,
+    "rentCredit": 1080000,
+    "childCount": 0,
+    "specialSum": 2094750
+   }
+  },
+  {
+   "inp": {
+    "grossSalary": 33000000,
+    "dependents": 1,
+    "nationalPension": 1485000,
+    "card": {
+     "credit": 14400000,
+     "check": 4500000,
+     "cash": 2850000,
+     "market": 2050000,
+     "transit": 1550000,
+     "culture": 500000
+    },
+    "pensionSaving": 6000000,
+    "irp": 0,
+    "insurancePremium": 1500000,
+    "medical": {
+     "total": 2500000,
+     "noLimit": 0,
+     "reimbursed": 400000
+    },
+    "rentAmount": 0,
+    "children": [],
+    "prepaidTax": 2700000
+   },
+   "want": {
+    "earnedDeduction": 10200000,
+    "earnedIncome": 22800000,
+    "totalDeduction": 9075000,
+    "taxBase": 13725000,
+    "calcTax": 823500,
+    "totalCredit": 1639425,
+    "determined": 0,
+    "settle": -2700000,
+    "cardDeduction": 4590000,
+    "medicalCredit": 166500,
+    "rentCredit": 0,
+    "childCount": 0,
+    "specialSum": 1186500
+   }
+  },
+  {
+   "inp": {
+    "grossSalary": 32000000,
+    "dependents": 0,
+    "nationalPension": 1440000,
+    "card": {
+     "credit": 2800000,
+     "check": 10600000,
+     "cash": 1650000,
+     "market": 2850000,
+     "transit": 1800000,
+     "culture": 800000
+    },
+    "pensionSaving": 6000000,
+    "irp": 1500000,
+    "insurancePremium": 500000,
+    "medical": {
+     "total": 11900000,
+     "noLimit": 0,
+     "reimbursed": 250000
+    },
+    "rentAmount": 9600000,
+    "children": [],
+    "prepaidTax": 2300000
+   },
+   "want": {
+    "earnedDeduction": 10050000,
+    "earnedIncome": 21950000,
+    "totalDeduction": 7155000,
+    "taxBase": 14795000,
+    "calcTax": 959250,
+    "totalCredit": 4394588,
+    "determined": 0,
+    "settle": -2300000,
+    "cardDeduction": 4215000,
+    "medicalCredit": 1050000,
+    "rentCredit": 1632000,
+    "childCount": 0,
+    "specialSum": 3867000
+   }
+  },
+  {
+   "inp": {
+    "grossSalary": 78000000,
+    "dependents": 1,
+    "nationalPension": 3510000,
+    "card": {
+     "credit": 2700000,
+     "check": 9800000,
+     "cash": 2450000,
+     "market": 1250000,
+     "transit": 100000,
+     "culture": 400000
+    },
+    "pensionSaving": 3000000,
+    "irp": 0,
+    "insurancePremium": 500000,
+    "medical": {
+     "total": 2900000,
+     "noLimit": 0,
+     "reimbursed": 300000
+    },
+    "rentAmount": 7200000,
+    "children": [],
+    "prepaidTax": 2400000
+   },
+   "want": {
+    "earnedDeduction": 13650000,
+    "earnedIncome": 64350000,
+    "totalDeduction": 6510000,
+    "taxBase": 57840000,
+    "calcTax": 8121600,
+    "totalCredit": 2039000,
+    "determined": 6082600,
+    "settle": 3682600,
+    "cardDeduction": 0,
+    "medicalCredit": 39000,
+    "rentCredit": 1080000,
+    "childCount": 0,
+    "specialSum": 1539000
+   }
+  },
+  {
+   "inp": {
+    "grossSalary": 114500000,
+    "dependents": 0,
+    "nationalPension": 5152500,
+    "card": {
+     "credit": 13600000,
+     "check": 12800000,
+     "cash": 800000,
+     "market": 1450000,
+     "transit": 1500000,
+     "culture": 800000
+    },
+    "pensionSaving": 0,
+    "irp": 3000000,
+    "insurancePremium": 1000000,
+    "medical": {
+     "total": 3000000,
+     "noLimit": 0,
+     "reimbursed": 350000
+    },
+    "rentAmount": 9600000,
+    "children": [],
+    "prepaidTax": 2600000
+   },
+   "want": {
+    "earnedDeduction": 15040000,
+    "earnedIncome": 99460000,
+    "totalDeduction": 7502500,
+    "taxBase": 91957500,
+    "calcTax": 16745125,
+    "totalCredit": 980000,
+    "determined": 15765125,
+    "settle": 13165125,
+    "cardDeduction": 850000,
+    "medicalCredit": 0,
+    "rentCredit": 0,
+    "childCount": 0,
+    "specialSum": 480000
+   }
+  },
+  {
+   "inp": {
+    "grossSalary": 93000000,
+    "dependents": 0,
+    "nationalPension": 4185000,
+    "card": {
+     "credit": 5700000,
+     "check": 3800000,
+     "cash": 0,
+     "market": 2150000,
+     "transit": 1850000,
+     "culture": 100000
+    },
+    "pensionSaving": 3000000,
+    "irp": 1500000,
+    "insurancePremium": 1000000,
+    "medical": {
+     "total": 11600000,
+     "noLimit": 0,
+     "reimbursed": 250000
+    },
+    "rentAmount": 9600000,
+    "children": [
+     {
+      "birthYear": 2008
+     },
+     {
+      "birthYear": 2019
+     }
+    ],
+    "prepaidTax": 900000
+   },
+   "want": {
+    "earnedDeduction": 14400000,
+    "earnedIncome": 78600000,
+    "totalDeduction": 5685000,
+    "taxBase": 72915000,
+    "calcTax": 11739600,
+    "totalCredit": 2460000,
+    "determined": 9279600,
+    "settle": 8379600,
+    "cardDeduction": 0,
+    "medicalCredit": 1050000,
+    "rentCredit": 0,
+    "childCount": 1,
+    "specialSum": 1710000
+   }
+  },
+  {
+   "inp": {
+    "grossSalary": 37000000,
+    "dependents": 0,
+    "nationalPension": 1665000,
+    "card": {
+     "credit": 21100000,
+     "check": 10900000,
+     "cash": 800000,
+     "market": 1750000,
+     "transit": 1350000,
+     "culture": 600000
+    },
+    "pensionSaving": 3000000,
+    "irp": 1500000,
+    "insurancePremium": 1000000,
+    "medical": {
+     "total": 5400000,
+     "noLimit": 0,
+     "reimbursed": 400000
+    },
+    "rentAmount": 9600000,
+    "children": [],
+    "prepaidTax": 2400000
+   },
+   "want": {
+    "earnedDeduction": 10800000,
+    "earnedIncome": 26200000,
+    "totalDeduction": 7585000,
+    "taxBase": 18615000,
+    "calcTax": 1532250,
+    "totalCredit": 3670500,
+    "determined": 0,
+    "settle": -2400000,
+    "cardDeduction": 4420000,
+    "medicalCredit": 583500,
+    "rentCredit": 1632000,
+    "childCount": 0,
+    "specialSum": 3010500
+   }
+  },
+  {
+   "inp": {
+    "grossSalary": 100000000,
+    "dependents": 3,
+    "nationalPension": 4500000,
+    "card": {
+     "credit": 100000,
+     "check": 12000000,
+     "cash": 1950000,
+     "market": 1200000,
+     "transit": 1700000,
+     "culture": 150000
+    },
+    "pensionSaving": 3000000,
+    "irp": 1500000,
+    "insurancePremium": 1500000,
+    "medical": {
+     "total": 4800000,
+     "noLimit": 0,
+     "reimbursed": 100000
+    },
+    "rentAmount": 4800000,
+    "children": [
+     {
+      "birthYear": 2010
+     },
+     {
+      "birthYear": 2004
+     },
+     {
+      "birthYear": 2010
+     }
+    ],
+    "prepaidTax": 1700000
+   },
+   "want": {
+    "earnedDeduction": 14750000,
+    "earnedIncome": 85250000,
+    "totalDeduction": 10500000,
+    "taxBase": 74750000,
+    "calcTax": 12180000,
+    "totalCredit": 1965000,
+    "determined": 10215000,
+    "settle": 8515000,
+    "cardDeduction": 0,
+    "medicalCredit": 255000,
+    "rentCredit": 0,
+    "childCount": 2,
+    "specialSum": 915000
+   }
+  },
+  {
+   "inp": {
+    "grossSalary": 115500000,
+    "dependents": 2,
+    "nationalPension": 5197500,
+    "card": {
+     "credit": 19000000,
+     "check": 4800000,
+     "cash": 250000,
+     "market": 950000,
+     "transit": 300000,
+     "culture": 300000
+    },
+    "pensionSaving": 3000000,
+    "irp": 3000000,
+    "insurancePremium": 0,
+    "medical": {
+     "total": 8900000,
+     "noLimit": 0,
+     "reimbursed": 0
+    },
+    "rentAmount": 4800000,
+    "children": [],
+    "prepaidTax": 800000
+   },
+   "want": {
+    "earnedDeduction": 15060000,
+    "earnedIncome": 100440000,
+    "totalDeduction": 9697500,
+    "taxBase": 90742500,
+    "calcTax": 16319875,
+    "totalCredit": 2035250,
+    "determined": 14284625,
+    "settle": 13484625,
+    "cardDeduction": 0,
+    "medicalCredit": 815250,
+    "rentCredit": 0,
+    "childCount": 0,
+    "specialSum": 1535250
+   }
+  },
+  {
+   "inp": {
+    "grossSalary": 38000000,
+    "dependents": 3,
+    "nationalPension": 1710000,
+    "card": {
+     "credit": 1900000,
+     "check": 12100000,
+     "cash": 2850000,
+     "market": 350000,
+     "transit": 1150000,
+     "culture": 750000
+    },
+    "pensionSaving": 6000000,
+    "irp": 3000000,
+    "insurancePremium": 1000000,
+    "medical": {
+     "total": 5000000,
+     "noLimit": 0,
+     "reimbursed": 100000
+    },
+    "rentAmount": 9600000,
+    "children": [
+     {
+      "birthYear": 2012
+     },
+     {
+      "birthYear": 2013
+     },
+     {
+      "birthYear": 2015
+     }
+    ],
+    "prepaidTax": 2000000
+   },
+   "want": {
+    "earnedDeduction": 10950000,
+    "earnedIncome": 27050000,
+    "totalDeduction": 10740000,
+    "taxBase": 16310000,
+    "calcTax": 1186500,
+    "totalCredit": 5268575,
+    "determined": 0,
+    "settle": -2000000,
+    "cardDeduction": 3030000,
+    "medicalCredit": 564000,
+    "rentCredit": 1632000,
+    "childCount": 3,
+    "specialSum": 3666000
+   }
+  },
+  {
+   "inp": {
+    "grossSalary": 49500000,
+    "dependents": 2,
+    "nationalPension": 2227500,
+    "card": {
+     "credit": 16600000,
+     "check": 13400000,
+     "cash": 1500000,
+     "market": 2450000,
+     "transit": 350000,
+     "culture": 1250000
+    },
+    "pensionSaving": 3000000,
+    "irp": 1500000,
+    "insurancePremium": 1000000,
+    "medical": {
+     "total": 10700000,
+     "noLimit": 0,
+     "reimbursed": 0
+    },
+    "rentAmount": 4800000,
+    "children": [
+     {
+      "birthYear": 2013
+     },
+     {
+      "birthYear": 2017
+     },
+     {
+      "birthYear": 2010
+     }
+    ],
+    "prepaidTax": 300000
+   },
+   "want": {
+    "earnedDeduction": 12225000,
+    "earnedIncome": 37275000,
+    "totalDeduction": 12222500,
+    "taxBase": 25052500,
+    "calcTax": 2497875,
+    "totalCredit": 3871000,
+    "determined": 0,
+    "settle": -300000,
+    "cardDeduction": 5495000,
+    "medicalCredit": 1050000,
+    "rentCredit": 816000,
+    "childCount": 2,
+    "specialSum": 2661000
+   }
+  },
+  {
+   "inp": {
+    "grossSalary": 45500000,
+    "dependents": 1,
+    "nationalPension": 2047500,
+    "card": {
+     "credit": 12500000,
+     "check": 10500000,
+     "cash": 2650000,
+     "market": 2300000,
+     "transit": 800000,
+     "culture": 750000
+    },
+    "pensionSaving": 3000000,
+    "irp": 0,
+    "insurancePremium": 500000,
+    "medical": {
+     "total": 700000,
+     "noLimit": 0,
+     "reimbursed": 300000
+    },
+    "rentAmount": 9600000,
+    "children": [],
+    "prepaidTax": 200000
+   },
+   "want": {
+    "earnedDeduction": 12025000,
+    "earnedIncome": 33475000,
+    "totalDeduction": 9512500,
+    "taxBase": 23962500,
+    "calcTax": 2334375,
+    "totalCredit": 2802000,
+    "determined": 0,
+    "settle": -200000,
+    "cardDeduction": 4465000,
+    "medicalCredit": 0,
+    "rentCredit": 1632000,
+    "childCount": 0,
+    "specialSum": 2142000
+   }
+  },
+  {
+   "inp": {
+    "grossSalary": 42500000,
+    "dependents": 0,
+    "nationalPension": 1912500,
+    "card": {
+     "credit": 17400000,
+     "check": 7300000,
+     "cash": 1750000,
+     "market": 1900000,
+     "transit": 850000,
+     "culture": 300000
+    },
+    "pensionSaving": 7500000,
+    "irp": 3000000,
+    "insurancePremium": 1000000,
+    "medical": {
+     "total": 1700000,
+     "noLimit": 0,
+     "reimbursed": 250000
+    },
+    "rentAmount": 7200000,
+    "children": [
+     {
+      "birthYear": 2016
+     },
+     {
+      "birthYear": 2005
+     }
+    ],
+    "prepaidTax": 500000
+   },
+   "want": {
+    "earnedDeduction": 11625000,
+    "earnedIncome": 30875000,
+    "totalDeduction": 8333750,
+    "taxBase": 22541250,
+    "calcTax": 2121188,
+    "totalCredit": 3630250,
+    "determined": 0,
+    "settle": -500000,
+    "cardDeduction": 4921250,
+    "medicalCredit": 26250,
+    "rentCredit": 1224000,
+    "childCount": 1,
+    "specialSum": 2720250
+   }
+  },
+  {
+   "inp": {
+    "grossSalary": 77000000,
+    "dependents": 2,
+    "nationalPension": 3465000,
+    "card": {
+     "credit": 8600000,
+     "check": 1300000,
+     "cash": 2250000,
+     "market": 300000,
+     "transit": 1850000,
+     "culture": 1450000
+    },
+    "pensionSaving": 0,
+    "irp": 3000000,
+    "insurancePremium": 1500000,
+    "medical": {
+     "total": 500000,
+     "noLimit": 0,
+     "reimbursed": 150000
+    },
+    "rentAmount": 9600000,
+    "children": [
+     {
+      "birthYear": 2005
+     },
+     {
+      "birthYear": 2005
+     },
+     {
+      "birthYear": 2016
+     }
+    ],
+    "prepaidTax": 1500000
+   },
+   "want": {
+    "earnedDeduction": 13600000,
+    "earnedIncome": 63400000,
+    "totalDeduction": 7965000,
+    "taxBase": 55435000,
+    "calcTax": 7544400,
+    "totalCredit": 2670000,
+    "determined": 4874400,
+    "settle": 3374400,
+    "cardDeduction": 0,
+    "medicalCredit": 0,
+    "rentCredit": 1440000,
+    "childCount": 1,
+    "specialSum": 1920000
+   }
+  },
+  {
+   "inp": {
+    "grossSalary": 102000000,
+    "dependents": 2,
+    "nationalPension": 4590000,
+    "card": {
+     "credit": 24500000,
+     "check": 5300000,
+     "cash": 1200000,
+     "market": 2350000,
+     "transit": 300000,
+     "culture": 1000000
+    },
+    "pensionSaving": 0,
+    "irp": 3000000,
+    "insurancePremium": 500000,
+    "medical": {
+     "total": 4600000,
+     "noLimit": 0,
+     "reimbursed": 100000
+    },
+    "rentAmount": 7200000,
+    "children": [],
+    "prepaidTax": 2700000
+   },
+   "want": {
+    "earnedDeduction": 14790000,
+    "earnedIncome": 87210000,
+    "totalDeduction": 12100000,
+    "taxBase": 75110000,
+    "calcTax": 12266400,
+    "totalCredit": 1136000,
+    "determined": 11130400,
+    "settle": 8430400,
+    "cardDeduction": 3010000,
+    "medicalCredit": 216000,
+    "rentCredit": 0,
+    "childCount": 0,
+    "specialSum": 636000
+   }
+  },
+  {
+   "inp": {
+    "grossSalary": 113500000,
+    "dependents": 2,
+    "nationalPension": 5107500,
+    "card": {
+     "credit": 24700000,
+     "check": 1300000,
+     "cash": 500000,
+     "market": 1300000,
+     "transit": 1800000,
+     "culture": 450000
+    },
+    "pensionSaving": 3000000,
+    "irp": 3000000,
+    "insurancePremium": 0,
+    "medical": {
+     "total": 1500000,
+     "noLimit": 0,
+     "reimbursed": 0
+    },
+    "rentAmount": 0,
+    "children": [],
+    "prepaidTax": 300000
+   },
+   "want": {
+    "earnedDeduction": 15020000,
+    "earnedIncome": 98480000,
+    "totalDeduction": 10232500,
+    "taxBase": 88247500,
+    "calcTax": 15446625,
+    "totalCredit": 1220000,
+    "determined": 14226625,
+    "settle": 13926625,
+    "cardDeduction": 625000,
+    "medicalCredit": 0,
+    "rentCredit": 0,
+    "childCount": 0,
+    "specialSum": 720000
+   }
+  },
+  {
+   "inp": {
+    "grossSalary": 27500000,
+    "dependents": 1,
+    "nationalPension": 1237500,
+    "card": {
+     "credit": 9600000,
+     "check": 14200000,
+     "cash": 1300000,
+     "market": 1150000,
+     "transit": 650000,
+     "culture": 650000
+    },
+    "pensionSaving": 7500000,
+    "irp": 3000000,
+    "insurancePremium": 500000,
+    "medical": {
+     "total": 11300000,
+     "noLimit": 0,
+     "reimbursed": 450000
+    },
+    "rentAmount": 7200000,
+    "children": [
+     {
+      "birthYear": 2013
+     }
+    ],
+    "prepaidTax": 2300000
+   },
+   "want": {
+    "earnedDeduction": 9375000,
+    "earnedIncome": 18125000,
+    "totalDeduction": 8652500,
+    "taxBase": 9472500,
+    "calcTax": 568350,
+    "totalCredit": 4246593,
+    "determined": 0,
+    "settle": -2300000,
+    "cardDeduction": 4415000,
+    "medicalCredit": 1050000,
+    "rentCredit": 1224000,
+    "childCount": 1,
+    "specialSum": 3684000
+   }
+  },
+  {
+   "inp": {
+    "grossSalary": 86000000,
+    "dependents": 2,
+    "nationalPension": 3870000,
+    "card": {
+     "credit": 1300000,
+     "check": 8000000,
+     "cash": 850000,
+     "market": 350000,
+     "transit": 1650000,
+     "culture": 1400000
+    },
+    "pensionSaving": 6000000,
+    "irp": 1500000,
+    "insurancePremium": 1000000,
+    "medical": {
+     "total": 2100000,
+     "noLimit": 0,
+     "reimbursed": 200000
+    },
+    "rentAmount": 0,
+    "children": [],
+    "prepaidTax": 0
+   },
+   "want": {
+    "earnedDeduction": 14050000,
+    "earnedIncome": 71950000,
+    "totalDeduction": 8370000,
+    "taxBase": 63580000,
+    "calcTax": 9499200,
+    "totalCredit": 1520000,
+    "determined": 7979200,
+    "settle": 7979200,
+    "cardDeduction": 0,
+    "medicalCredit": 0,
+    "rentCredit": 0,
+    "childCount": 0,
+    "specialSum": 1020000
+   }
+  },
+  {
+   "inp": {
+    "grossSalary": 79500000,
+    "dependents": 3,
+    "nationalPension": 3577500,
+    "card": {
+     "credit": 22900000,
+     "check": 1700000,
+     "cash": 1300000,
+     "market": 1850000,
+     "transit": 850000,
+     "culture": 850000
+    },
+    "pensionSaving": 7500000,
+    "irp": 1500000,
+    "insurancePremium": 0,
+    "medical": {
+     "total": 6600000,
+     "noLimit": 0,
+     "reimbursed": 300000
+    },
+    "rentAmount": 0,
+    "children": [],
+    "prepaidTax": 700000
+   },
+   "want": {
+    "earnedDeduction": 13725000,
+    "earnedIncome": 65775000,
+    "totalDeduction": 12266250,
+    "taxBase": 53508750,
+    "calcTax": 7082100,
+    "totalCredit": 1987250,
+    "determined": 5094850,
+    "settle": 4394850,
+    "cardDeduction": 2688750,
+    "medicalCredit": 587250,
+    "rentCredit": 0,
+    "childCount": 0,
+    "specialSum": 1487250
+   }
+  },
+  {
+   "inp": {
+    "grossSalary": 105500000,
+    "dependents": 0,
+    "nationalPension": 4747500,
+    "card": {
+     "credit": 8300000,
+     "check": 7500000,
+     "cash": 2350000,
+     "market": 1150000,
+     "transit": 0,
+     "culture": 1200000
+    },
+    "pensionSaving": 7500000,
+    "irp": 0,
+    "insurancePremium": 1500000,
+    "medical": {
+     "total": 8600000,
+     "noLimit": 0,
+     "reimbursed": 50000
+    },
+    "rentAmount": 4800000,
+    "children": [
+     {
+      "birthYear": 2008
+     },
+     {
+      "birthYear": 2017
+     },
+     {
+      "birthYear": 2010
+     }
+    ],
+    "prepaidTax": 700000
+   },
+   "want": {
+    "earnedDeduction": 14860000,
+    "earnedIncome": 90640000,
+    "totalDeduction": 6247500,
+    "taxBase": 84392500,
+    "calcTax": 14494200,
+    "totalCredit": 2697750,
+    "determined": 11796450,
+    "settle": 11096450,
+    "cardDeduction": 0,
+    "medicalCredit": 807750,
+    "rentCredit": 0,
+    "childCount": 2,
+    "specialSum": 1647750
+   }
+  },
+  {
+   "inp": {
+    "grossSalary": 71000000,
+    "dependents": 1,
+    "nationalPension": 3195000,
+    "card": {
+     "credit": 15200000,
+     "check": 2000000,
+     "cash": 2350000,
+     "market": 2800000,
+     "transit": 1400000,
+     "culture": 1000000
+    },
+    "pensionSaving": 0,
+    "irp": 1500000,
+    "insurancePremium": 1000000,
+    "medical": {
+     "total": 10400000,
+     "noLimit": 0,
+     "reimbursed": 300000
+    },
+    "rentAmount": 7200000,
+    "children": [],
+    "prepaidTax": 1100000
+   },
+   "want": {
+    "earnedDeduction": 13300000,
+    "earnedIncome": 57700000,
+    "totalDeduction": 8715000,
+    "taxBase": 48985000,
+    "calcTax": 6087750,
+    "totalCredit": 2930000,
+    "determined": 3157750,
+    "settle": 2057750,
+    "cardDeduction": 2520000,
+    "medicalCredit": 1050000,
+    "rentCredit": 1080000,
+    "childCount": 0,
+    "specialSum": 2430000
+   }
+  },
+  {
+   "inp": {
+    "grossSalary": 106500000,
+    "dependents": 3,
+    "nationalPension": 4792500,
+    "card": {
+     "credit": 16200000,
+     "check": 8200000,
+     "cash": 300000,
+     "market": 1650000,
+     "transit": 1600000,
+     "culture": 0
+    },
+    "pensionSaving": 0,
+    "irp": 3000000,
+    "insurancePremium": 1500000,
+    "medical": {
+     "total": 1800000,
+     "noLimit": 0,
+     "reimbursed": 0
+    },
+    "rentAmount": 9600000,
+    "children": [
+     {
+      "birthYear": 2014
+     }
+    ],
+    "prepaidTax": 2600000
+   },
+   "want": {
+    "earnedDeduction": 14880000,
+    "earnedIncome": 91620000,
+    "totalDeduction": 11322500,
+    "taxBase": 80297500,
+    "calcTax": 13511400,
+    "totalCredit": 1230000,
+    "determined": 12281400,
+    "settle": 9681400,
+    "cardDeduction": 530000,
+    "medicalCredit": 0,
+    "rentCredit": 0,
+    "childCount": 1,
+    "specialSum": 480000
+   }
+  },
+  {
+   "inp": {
+    "grossSalary": 21000000,
+    "dependents": 1,
+    "nationalPension": 945000,
+    "card": {
+     "credit": 2000000,
+     "check": 8400000,
+     "cash": 1950000,
+     "market": 2700000,
+     "transit": 550000,
+     "culture": 250000
+    },
+    "pensionSaving": 6000000,
+    "irp": 0,
+    "insurancePremium": 1500000,
+    "medical": {
+     "total": 9000000,
+     "noLimit": 0,
+     "reimbursed": 100000
+    },
+    "rentAmount": 7200000,
+    "children": [
+     {
+      "birthYear": 2012
+     },
+     {
+      "birthYear": 2012
+     },
+     {
+      "birthYear": 2015
+     }
+    ],
+    "prepaidTax": 800000
+   },
+   "want": {
+    "earnedDeduction": 8400000,
+    "earnedIncome": 12600000,
+    "totalDeduction": 7450000,
+    "taxBase": 5150000,
+    "calcTax": 309000,
+    "totalCredit": 4413950,
+    "determined": 0,
+    "settle": -800000,
+    "cardDeduction": 3505000,
+    "medicalCredit": 1050000,
+    "rentCredit": 1224000,
+    "childCount": 3,
+    "specialSum": 3294000
+   }
+  },
+  {
+   "inp": {
+    "grossSalary": 58500000,
+    "dependents": 3,
+    "nationalPension": 2632500,
+    "card": {
+     "credit": 5800000,
+     "check": 10200000,
+     "cash": 2150000,
+     "market": 2450000,
+     "transit": 850000,
+     "culture": 1450000
+    },
+    "pensionSaving": 0,
+    "irp": 3000000,
+    "insurancePremium": 1500000,
+    "medical": {
+     "total": 5400000,
+     "noLimit": 0,
+     "reimbursed": 400000
+    },
+    "rentAmount": 12000000,
+    "children": [
+     {
+      "birthYear": 2006
+     },
+     {
+      "birthYear": 2006
+     },
+     {
+      "birthYear": 2016
+     }
+    ],
+    "prepaidTax": 1400000
+   },
+   "want": {
+    "earnedDeduction": 12675000,
+    "earnedIncome": 45825000,
+    "totalDeduction": 11445000,
+    "taxBase": 34380000,
+    "calcTax": 3897000,
+    "totalCredit": 4076750,
+    "determined": 0,
+    "settle": -1400000,
+    "cardDeduction": 2812500,
+    "medicalCredit": 486750,
+    "rentCredit": 1500000,
+    "childCount": 3,
+    "specialSum": 2466750
+   }
+  },
+  {
+   "inp": {
+    "grossSalary": 87000000,
+    "dependents": 0,
+    "nationalPension": 3915000,
+    "card": {
+     "credit": 15800000,
+     "check": 4600000,
+     "cash": 2650000,
+     "market": 1050000,
+     "transit": 1400000,
+     "culture": 1450000
+    },
+    "pensionSaving": 3000000,
+    "irp": 3000000,
+    "insurancePremium": 500000,
+    "medical": {
+     "total": 2200000,
+     "noLimit": 0,
+     "reimbursed": 450000
+    },
+    "rentAmount": 12000000,
+    "children": [
+     {
+      "birthYear": 2004
+     },
+     {
+      "birthYear": 2004
+     }
+    ],
+    "prepaidTax": 100000
+   },
+   "want": {
+    "earnedDeduction": 14100000,
+    "earnedIncome": 72900000,
+    "totalDeduction": 7220000,
+    "taxBase": 65680000,
+    "calcTax": 10003200,
+    "totalCredit": 1280000,
+    "determined": 8723200,
+    "settle": 8623200,
+    "cardDeduction": 1805000,
+    "medicalCredit": 0,
+    "rentCredit": 0,
+    "childCount": 0,
+    "specialSum": 780000
+   }
+  },
+  {
+   "inp": {
+    "grossSalary": 93000000,
+    "dependents": 2,
+    "nationalPension": 4185000,
+    "card": {
+     "credit": 11400000,
+     "check": 6300000,
+     "cash": 1450000,
+     "market": 1850000,
+     "transit": 1400000,
+     "culture": 150000
+    },
+    "pensionSaving": 7500000,
+    "irp": 3000000,
+    "insurancePremium": 1500000,
+    "medical": {
+     "total": 9600000,
+     "noLimit": 0,
+     "reimbursed": 400000
+    },
+    "rentAmount": 0,
+    "children": [
+     {
+      "birthYear": 2018
+     }
+    ],
+    "prepaidTax": 2800000
+   },
+   "want": {
+    "earnedDeduction": 14400000,
+    "earnedIncome": 78600000,
+    "totalDeduction": 8685000,
+    "taxBase": 69915000,
+    "calcTax": 11019600,
+    "totalCredit": 2661500,
+    "determined": 8358100,
+    "settle": 5558100,
+    "cardDeduction": 0,
+    "medicalCredit": 961500,
+    "rentCredit": 0,
+    "childCount": 0,
+    "specialSum": 2161500
+   }
+  },
+  {
+   "inp": {
+    "grossSalary": 74000000,
+    "dependents": 0,
+    "nationalPension": 3330000,
+    "card": {
+     "credit": 2900000,
+     "check": 10800000,
+     "cash": 1550000,
+     "market": 500000,
+     "transit": 1200000,
+     "culture": 1150000
+    },
+    "pensionSaving": 7500000,
+    "irp": 0,
+    "insurancePremium": 1000000,
+    "medical": {
+     "total": 300000,
+     "noLimit": 0,
+     "reimbursed": 0
+    },
+    "rentAmount": 0,
+    "children": [
+     {
+      "birthYear": 2013
+     },
+     {
+      "birthYear": 2006
+     },
+     {
+      "birthYear": 2007
+     }
+    ],
+    "prepaidTax": 2000000
+   },
+   "want": {
+    "earnedDeduction": 13450000,
+    "earnedIncome": 60550000,
+    "totalDeduction": 4830000,
+    "taxBase": 55720000,
+    "calcTax": 7612800,
+    "totalCredit": 2290000,
+    "determined": 5322800,
+    "settle": 3322800,
+    "cardDeduction": 0,
+    "medicalCredit": 0,
+    "rentCredit": 0,
+    "childCount": 3,
+    "specialSum": 840000
+   }
+  },
+  {
+   "inp": {
+    "grossSalary": 107000000,
+    "dependents": 1,
+    "nationalPension": 4815000,
+    "card": {
+     "credit": 12400000,
+     "check": 5100000,
+     "cash": 2650000,
+     "market": 1600000,
+     "transit": 1650000,
+     "culture": 1350000
+    },
+    "pensionSaving": 0,
+    "irp": 0,
+    "insurancePremium": 1000000,
+    "medical": {
+     "total": 5800000,
+     "noLimit": 0,
+     "reimbursed": 150000
+    },
+    "rentAmount": 9600000,
+    "children": [
+     {
+      "birthYear": 2020
+     },
+     {
+      "birthYear": 2013
+     },
+     {
+      "birthYear": 2006
+     }
+    ],
+    "prepaidTax": 1700000
+   },
+   "want": {
+    "earnedDeduction": 14890000,
+    "earnedIncome": 92110000,
+    "totalDeduction": 7815000,
+    "taxBase": 84295000,
+    "calcTax": 14470800,
+    "totalCredit": 1536000,
+    "determined": 12934800,
+    "settle": 11234800,
+    "cardDeduction": 0,
+    "medicalCredit": 366000,
+    "rentCredit": 0,
+    "childCount": 2,
+    "specialSum": 486000
+   }
+  },
+  {
+   "inp": {
+    "grossSalary": 39000000,
+    "dependents": 2,
+    "nationalPension": 1755000,
+    "card": {
+     "credit": 21200000,
+     "check": 3300000,
+     "cash": 150000,
+     "market": 0,
+     "transit": 1950000,
+     "culture": 850000
+    },
+    "pensionSaving": 7500000,
+    "irp": 1500000,
+    "insurancePremium": 0,
+    "medical": {
+     "total": 8500000,
+     "noLimit": 0,
+     "reimbursed": 350000
+    },
+    "rentAmount": 12000000,
+    "children": [],
+    "prepaidTax": 2200000
+   },
+   "want": {
+    "earnedDeduction": 11100000,
+    "earnedIncome": 27900000,
+    "totalDeduction": 10042500,
+    "taxBase": 17857500,
+    "calcTax": 1418625,
+    "totalCredit": 4532000,
+    "determined": 0,
+    "settle": -2200000,
+    "cardDeduction": 3787500,
+    "medicalCredit": 1047000,
+    "rentCredit": 1700000,
+    "childCount": 0,
+    "specialSum": 3872000
+   }
+  },
+  {
+   "inp": {
+    "grossSalary": 33000000,
+    "dependents": 0,
+    "nationalPension": 1485000,
+    "card": {
+     "credit": 20000000,
+     "check": 8900000,
+     "cash": 1150000,
+     "market": 2650000,
+     "transit": 650000,
+     "culture": 1050000
+    },
+    "pensionSaving": 3000000,
+    "irp": 3000000,
+    "insurancePremium": 0,
+    "medical": {
+     "total": 9200000,
+     "noLimit": 0,
+     "reimbursed": 100000
+    },
+    "rentAmount": 12000000,
+    "children": [
+     {
+      "birthYear": 2014
+     }
+    ],
+    "prepaidTax": 1100000
+   },
+   "want": {
+    "earnedDeduction": 10200000,
+    "earnedIncome": 22800000,
+    "totalDeduction": 8120000,
+    "taxBase": 14680000,
+    "calcTax": 942000,
+    "totalCredit": 4418100,
+    "determined": 0,
+    "settle": -1100000,
+    "cardDeduction": 5135000,
+    "medicalCredit": 1050000,
+    "rentCredit": 1700000,
+    "childCount": 1,
+    "specialSum": 3650000
+   }
+  },
+  {
+   "inp": {
+    "grossSalary": 92000000,
+    "dependents": 1,
+    "nationalPension": 4140000,
+    "card": {
+     "credit": 21500000,
+     "check": 10400000,
+     "cash": 300000,
+     "market": 2800000,
+     "transit": 1850000,
+     "culture": 550000
+    },
+    "pensionSaving": 0,
+    "irp": 3000000,
+    "insurancePremium": 1000000,
+    "medical": {
+     "total": 6800000,
+     "noLimit": 0,
+     "reimbursed": 400000
+    },
+    "rentAmount": 9600000,
+    "children": [
+     {
+      "birthYear": 2007
+     },
+     {
+      "birthYear": 2010
+     }
+    ],
+    "prepaidTax": 1700000
+   },
+   "want": {
+    "earnedDeduction": 14350000,
+    "earnedIncome": 77650000,
+    "totalDeduction": 11925000,
+    "taxBase": 65725000,
+    "calcTax": 10014000,
+    "totalCredit": 2076000,
+    "determined": 7938000,
+    "settle": 6238000,
+    "cardDeduction": 4785000,
+    "medicalCredit": 546000,
+    "rentCredit": 0,
+    "childCount": 2,
+    "specialSum": 1026000
+   }
+  },
+  {
+   "inp": {
+    "grossSalary": 114500000,
+    "dependents": 1,
+    "nationalPension": 5152500,
+    "card": {
+     "credit": 2100000,
+     "check": 13000000,
+     "cash": 1600000,
+     "market": 2550000,
+     "transit": 250000,
+     "culture": 1400000
+    },
+    "pensionSaving": 7500000,
+    "irp": 3000000,
+    "insurancePremium": 500000,
+    "medical": {
+     "total": 2400000,
+     "noLimit": 0,
+     "reimbursed": 100000
+    },
+    "rentAmount": 7200000,
+    "children": [],
+    "prepaidTax": 500000
+   },
+   "want": {
+    "earnedDeduction": 15040000,
+    "earnedIncome": 99460000,
+    "totalDeduction": 8152500,
+    "taxBase": 91307500,
+    "calcTax": 16517625,
+    "totalCredit": 1640000,
+    "determined": 14877625,
+    "settle": 14377625,
+    "cardDeduction": 0,
+    "medicalCredit": 0,
+    "rentCredit": 0,
+    "childCount": 0,
+    "specialSum": 1140000
+   }
+  },
+  {
+   "inp": {
+    "grossSalary": 83500000,
+    "dependents": 2,
+    "nationalPension": 3757500,
+    "card": {
+     "credit": 4300000,
+     "check": 7700000,
+     "cash": 1250000,
+     "market": 700000,
+     "transit": 1800000,
+     "culture": 50000
+    },
+    "pensionSaving": 7500000,
+    "irp": 1500000,
+    "insurancePremium": 500000,
+    "medical": {
+     "total": 9200000,
+     "noLimit": 0,
+     "reimbursed": 150000
+    },
+    "rentAmount": 9600000,
+    "children": [
+     {
+      "birthYear": 2008
+     },
+     {
+      "birthYear": 2004
+     }
+    ],
+    "prepaidTax": 800000
+   },
+   "want": {
+    "earnedDeduction": 13925000,
+    "earnedIncome": 69575000,
+    "totalDeduction": 8257500,
+    "taxBase": 61317500,
+    "calcTax": 8956200,
+    "totalCredit": 2691750,
+    "determined": 6264450,
+    "settle": 5464450,
+    "cardDeduction": 0,
+    "medicalCredit": 981750,
+    "rentCredit": 0,
+    "childCount": 1,
+    "specialSum": 1941750
+   }
+  },
+  {
+   "inp": {
+    "grossSalary": 56000000,
+    "dependents": 0,
+    "nationalPension": 2520000,
+    "card": {
+     "credit": 10800000,
+     "check": 9100000,
+     "cash": 1000000,
+     "market": 1150000,
+     "transit": 1650000,
+     "culture": 100000
+    },
+    "pensionSaving": 7500000,
+    "irp": 0,
+    "insurancePremium": 1500000,
+    "medical": {
+     "total": 11100000,
+     "noLimit": 0,
+     "reimbursed": 100000
+    },
+    "rentAmount": 4800000,
+    "children": [
+     {
+      "birthYear": 2020
+     }
+    ],
+    "prepaidTax": 0
+   },
+   "want": {
+    "earnedDeduction": 12550000,
+    "earnedIncome": 43450000,
+    "totalDeduction": 7240000,
+    "taxBase": 36210000,
+    "calcTax": 4171500,
+    "totalCredit": 3450000,
+    "determined": 721500,
+    "settle": 721500,
+    "cardDeduction": 3220000,
+    "medicalCredit": 1050000,
+    "rentCredit": 720000,
+    "childCount": 0,
+    "specialSum": 2790000
+   }
+  },
+  {
+   "inp": {
+    "grossSalary": 70500000,
+    "dependents": 1,
+    "nationalPension": 3172500,
+    "card": {
+     "credit": 19400000,
+     "check": 8800000,
+     "cash": 1450000,
+     "market": 1350000,
+     "transit": 500000,
+     "culture": 500000
+    },
+    "pensionSaving": 0,
+    "irp": 0,
+    "insurancePremium": 500000,
+    "medical": {
+     "total": 4800000,
+     "noLimit": 0,
+     "reimbursed": 200000
+    },
+    "rentAmount": 9600000,
+    "children": [
+     {
+      "birthYear": 2008
+     },
+     {
+      "birthYear": 2015
+     },
+     {
+      "birthYear": 2018
+     }
+    ],
+    "prepaidTax": 2700000
+   },
+   "want": {
+    "earnedDeduction": 13275000,
+    "earnedIncome": 57225000,
+    "totalDeduction": 10403750,
+    "taxBase": 46821250,
+    "calcTax": 5763188,
+    "totalCredit": 2922750,
+    "determined": 2840438,
+    "settle": 140438,
+    "cardDeduction": 4231250,
+    "medicalCredit": 372750,
+    "rentCredit": 1440000,
+    "childCount": 2,
+    "specialSum": 1872750
+   }
+  },
+  {
+   "inp": {
+    "grossSalary": 60500000,
+    "dependents": 3,
+    "nationalPension": 2722500,
+    "card": {
+     "credit": 22500000,
+     "check": 13000000,
+     "cash": 2900000,
+     "market": 350000,
+     "transit": 1200000,
+     "culture": 1000000
+    },
+    "pensionSaving": 3000000,
+    "irp": 3000000,
+    "insurancePremium": 500000,
+    "medical": {
+     "total": 4700000,
+     "noLimit": 0,
+     "reimbursed": 400000
+    },
+    "rentAmount": 0,
+    "children": [
+     {
+      "birthYear": 2016
+     },
+     {
+      "birthYear": 2012
+     }
+    ],
+    "prepaidTax": 1200000
+   },
+   "want": {
+    "earnedDeduction": 12775000,
+    "earnedIncome": 47725000,
+    "totalDeduction": 13642500,
+    "taxBase": 34082500,
+    "calcTax": 3852375,
+    "totalCredit": 2362750,
+    "determined": 1489625,
+    "settle": 289625,
+    "cardDeduction": 4920000,
+    "medicalCredit": 372750,
+    "rentCredit": 0,
+    "childCount": 2,
+    "specialSum": 1152750
+   }
+  },
+  {
+   "inp": {
+    "grossSalary": 105000000,
+    "dependents": 3,
+    "nationalPension": 4725000,
+    "card": {
+     "credit": 17300000,
+     "check": 6400000,
+     "cash": 1250000,
+     "market": 800000,
+     "transit": 300000,
+     "culture": 1450000
+    },
+    "pensionSaving": 3000000,
+    "irp": 0,
+    "insurancePremium": 1500000,
+    "medical": {
+     "total": 11400000,
+     "noLimit": 0,
+     "reimbursed": 400000
+    },
+    "rentAmount": 0,
+    "children": [],
+    "prepaidTax": 2300000
+   },
+   "want": {
+    "earnedDeduction": 14850000,
+    "earnedIncome": 90150000,
+    "totalDeduction": 11100000,
+    "taxBase": 79050000,
+    "calcTax": 13212000,
+    "totalCredit": 2030000,
+    "determined": 11182000,
+    "settle": 8882000,
+    "cardDeduction": 375000,
+    "medicalCredit": 1050000,
+    "rentCredit": 0,
+    "childCount": 0,
+    "specialSum": 1530000
+   }
+  },
+  {
+   "inp": {
+    "grossSalary": 58500000,
+    "dependents": 1,
+    "nationalPension": 2632500,
+    "card": {
+     "credit": 6500000,
+     "check": 2700000,
+     "cash": 150000,
+     "market": 2100000,
+     "transit": 100000,
+     "culture": 350000
+    },
+    "pensionSaving": 3000000,
+    "irp": 1500000,
+    "insurancePremium": 0,
+    "medical": {
+     "total": 4800000,
+     "noLimit": 0,
+     "reimbursed": 400000
+    },
+    "rentAmount": 4800000,
+    "children": [
+     {
+      "birthYear": 2016
+     }
+    ],
+    "prepaidTax": 1000000
+   },
+   "want": {
+    "earnedDeduction": 12675000,
+    "earnedIncome": 45825000,
+    "totalDeduction": 5632500,
+    "taxBase": 40192500,
+    "calcTax": 4768875,
+    "totalCredit": 2566750,
+    "determined": 2202125,
+    "settle": 1202125,
+    "cardDeduction": 0,
+    "medicalCredit": 396750,
+    "rentCredit": 720000,
+    "childCount": 1,
+    "specialSum": 1656750
+   }
+  },
+  {
+   "inp": {
+    "grossSalary": 99500000,
+    "dependents": 1,
+    "nationalPension": 4477500,
+    "card": {
+     "credit": 17900000,
+     "check": 4400000,
+     "cash": 1700000,
+     "market": 200000,
+     "transit": 300000,
+     "culture": 100000
+    },
+    "pensionSaving": 7500000,
+    "irp": 1500000,
+    "insurancePremium": 1500000,
+    "medical": {
+     "total": 11600000,
+     "noLimit": 0,
+     "reimbursed": 150000
+    },
+    "rentAmount": 9600000,
+    "children": [],
+    "prepaidTax": 2600000
+   },
+   "want": {
+    "earnedDeduction": 14725000,
+    "earnedIncome": 84775000,
+    "totalDeduction": 7477500,
+    "taxBase": 77297500,
+    "calcTax": 12791400,
+    "totalCredit": 2570000,
+    "determined": 10221400,
+    "settle": 7621400,
+    "cardDeduction": 0,
+    "medicalCredit": 1050000,
+    "rentCredit": 0,
+    "childCount": 0,
+    "specialSum": 2070000
+   }
+  },
+  {
+   "inp": {
+    "grossSalary": 110500000,
+    "dependents": 3,
+    "nationalPension": 4972500,
+    "card": {
+     "credit": 3100000,
+     "check": 11000000,
+     "cash": 650000,
+     "market": 100000,
+     "transit": 200000,
+     "culture": 350000
+    },
+    "pensionSaving": 3000000,
+    "irp": 3000000,
+    "insurancePremium": 1000000,
+    "medical": {
+     "total": 2200000,
+     "noLimit": 0,
+     "reimbursed": 200000
+    },
+    "rentAmount": 12000000,
+    "children": [
+     {
+      "birthYear": 2019
+     },
+     {
+      "birthYear": 2018
+     }
+    ],
+    "prepaidTax": 200000
+   },
+   "want": {
+    "earnedDeduction": 14960000,
+    "earnedIncome": 95540000,
+    "totalDeduction": 10972500,
+    "taxBase": 84567500,
+    "calcTax": 14536200,
+    "totalCredit": 1340000,
+    "determined": 13196200,
+    "settle": 12996200,
+    "cardDeduction": 0,
+    "medicalCredit": 0,
+    "rentCredit": 0,
+    "childCount": 0,
+    "specialSum": 840000
+   }
+  },
+  {
+   "inp": {
+    "grossSalary": 89000000,
+    "dependents": 0,
+    "nationalPension": 4005000,
+    "card": {
+     "credit": 5000000,
+     "check": 13100000,
+     "cash": 550000,
+     "market": 150000,
+     "transit": 550000,
+     "culture": 200000
+    },
+    "pensionSaving": 7500000,
+    "irp": 1500000,
+    "insurancePremium": 1500000,
+    "medical": {
+     "total": 6200000,
+     "noLimit": 0,
+     "reimbursed": 350000
+    },
+    "rentAmount": 0,
+    "children": [],
+    "prepaidTax": 1200000
+   },
+   "want": {
+    "earnedDeduction": 14200000,
+    "earnedIncome": 74800000,
+    "totalDeduction": 5505000,
+    "taxBase": 69295000,
+    "calcTax": 10870800,
+    "totalCredit": 1997000,
+    "determined": 8873800,
+    "settle": 7673800,
+    "cardDeduction": 0,
+    "medicalCredit": 477000,
+    "rentCredit": 0,
+    "childCount": 0,
+    "specialSum": 1497000
+   }
+  },
+  {
+   "inp": {
+    "grossSalary": 34000000,
+    "dependents": 3,
+    "nationalPension": 1530000,
+    "card": {
+     "credit": 7400000,
+     "check": 11900000,
+     "cash": 1400000,
+     "market": 2800000,
+     "transit": 50000,
+     "culture": 1050000
+    },
+    "pensionSaving": 3000000,
+    "irp": 3000000,
+    "insurancePremium": 1500000,
+    "medical": {
+     "total": 5900000,
+     "noLimit": 0,
+     "reimbursed": 0
+    },
+    "rentAmount": 0,
+    "children": [],
+    "prepaidTax": 1700000
+   },
+   "want": {
+    "earnedDeduction": 10350000,
+    "earnedIncome": 23650000,
+    "totalDeduction": 11985000,
+    "taxBase": 11665000,
+    "calcTax": 699900,
+    "totalCredit": 2136945,
+    "determined": 0,
+    "settle": -1700000,
+    "cardDeduction": 4455000,
+    "medicalCredit": 732000,
+    "rentCredit": 0,
+    "childCount": 0,
+    "specialSum": 1752000
+   }
+  },
+  {
+   "inp": {
+    "grossSalary": 57000000,
+    "dependents": 1,
+    "nationalPension": 2565000,
+    "card": {
+     "credit": 9500000,
+     "check": 3200000,
+     "cash": 900000,
+     "market": 1900000,
+     "transit": 200000,
+     "culture": 1100000
+    },
+    "pensionSaving": 6000000,
+    "irp": 1500000,
+    "insurancePremium": 500000,
+    "medical": {
+     "total": 2400000,
+     "noLimit": 0,
+     "reimbursed": 400000
+    },
+    "rentAmount": 4800000,
+    "children": [
+     {
+      "birthYear": 2007
+     },
+     {
+      "birthYear": 2007
+     }
+    ],
+    "prepaidTax": 1900000
+   },
+   "want": {
+    "earnedDeduction": 12600000,
+    "earnedIncome": 44400000,
+    "totalDeduction": 6475000,
+    "taxBase": 37925000,
+    "calcTax": 4428750,
+    "totalCredit": 3158500,
+    "determined": 1270250,
+    "settle": -629750,
+    "cardDeduction": 910000,
+    "medicalCredit": 43500,
+    "rentCredit": 720000,
+    "childCount": 2,
+    "specialSum": 1948500
+   }
+  },
+  {
+   "inp": {
+    "grossSalary": 102000000,
+    "dependents": 2,
+    "nationalPension": 4590000,
+    "card": {
+     "credit": 22900000,
+     "check": 4000000,
+     "cash": 2450000,
+     "market": 50000,
+     "transit": 1750000,
+     "culture": 250000
+    },
+    "pensionSaving": 7500000,
+    "irp": 3000000,
+    "insurancePremium": 500000,
+    "medical": {
+     "total": 4900000,
+     "noLimit": 0,
+     "reimbursed": 200000
+    },
+    "rentAmount": 4800000,
+    "children": [
+     {
+      "birthYear": 2014
+     }
+    ],
+    "prepaidTax": 2800000
+   },
+   "want": {
+    "earnedDeduction": 14790000,
+    "earnedIncome": 87210000,
+    "totalDeduction": 11040000,
+    "taxBase": 76170000,
+    "calcTax": 12520800,
+    "totalCredit": 2136000,
+    "determined": 10384800,
+    "settle": 7584800,
+    "cardDeduction": 1950000,
+    "medicalCredit": 246000,
+    "rentCredit": 0,
+    "childCount": 1,
+    "specialSum": 1386000
+   }
+  }
+ ],
+ "earned": [
+  {
+   "gross": 0,
+   "deduction": 0
+  },
+  {
+   "gross": 1000000,
+   "deduction": 700000
+  },
+  {
+   "gross": 4999999,
+   "deduction": 3499999
+  },
+  {
+   "gross": 5000000,
+   "deduction": 3500000
+  },
+  {
+   "gross": 5000001,
+   "deduction": 3500000
+  },
+  {
+   "gross": 15000000,
+   "deduction": 7500000
+  },
+  {
+   "gross": 15000001,
+   "deduction": 7500000
+  },
+  {
+   "gross": 44999999,
+   "deduction": 12000000
+  },
+  {
+   "gross": 45000000,
+   "deduction": 12000000
+  },
+  {
+   "gross": 45000001,
+   "deduction": 12000000
+  },
+  {
+   "gross": 62000000,
+   "deduction": 12850000
+  },
+  {
+   "gross": 99999999,
+   "deduction": 14750000
+  },
+  {
+   "gross": 100000000,
+   "deduction": 14750000
+  },
+  {
+   "gross": 100000001,
+   "deduction": 14750000
+  },
+  {
+   "gross": 300000000,
+   "deduction": 18750000
+  }
+ ],
+ "tax": [
+  {
+   "base": 0,
+   "tax": 0
+  },
+  {
+   "base": 13999999,
+   "tax": 840000
+  },
+  {
+   "base": 14000000,
+   "tax": 840000
+  },
+  {
+   "base": 14000001,
+   "tax": 840000
+  },
+  {
+   "base": 49999999,
+   "tax": 6240000
+  },
+  {
+   "base": 50000000,
+   "tax": 6240000
+  },
+  {
+   "base": 50000001,
+   "tax": 6240000
+  },
+  {
+   "base": 87999999,
+   "tax": 15360000
+  },
+  {
+   "base": 88000000,
+   "tax": 15360000
+  },
+  {
+   "base": 149999999,
+   "tax": 37060000
+  },
+  {
+   "base": 150000000,
+   "tax": 37060000
+  },
+  {
+   "base": 299999999,
+   "tax": 94060000
+  },
+  {
+   "base": 300000000,
+   "tax": 94060000
+  },
+  {
+   "base": 499999999,
+   "tax": 174060000
+  },
+  {
+   "base": 500000000,
+   "tax": 174060000
+  },
+  {
+   "base": 999999999,
+   "tax": 384060000
+  },
+  {
+   "base": 1000000000,
+   "tax": 384060000
+  },
+  {
+   "base": 2000000000,
+   "tax": 834060000
+  }
+ ]
+}

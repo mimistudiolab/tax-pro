@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>계산 엔진 검산 · 절세 리포트 2026</title>
+<style>
+  :root { --navy:#0e1c32; --emerald:#0b6f5c; --red:#b3452f; --line:#e2ddd3; }
+  body { margin:0; font-family: "Pretendard Variable", Pretendard, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+         background:#faf7f1; color:#16202e; font-size:15px; line-height:1.6; }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 40px 22px 80px; }
+  h1 { font-size: 24px; letter-spacing:-.03em; margin:0 0 6px; }
+  .sub { color:#5d6b7c; font-size:14px; margin-bottom:26px; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:16px; padding:26px; margin-bottom:16px; }
+  .big { font-size:44px; font-weight:800; letter-spacing:-.04em; }
+  .ok { color: var(--emerald); } .fail { color: var(--red); }
+  .row { display:flex; justify-content:space-between; padding:9px 0; border-bottom:1px solid #f0ece4; font-size:14px; }
+  .row:last-child { border-bottom:0; }
+  code { background:#f4f0e8; padding:2px 6px; border-radius:5px; font-size:13px; }
+  .badge { display:inline-block; padding:5px 12px; border-radius:999px; font-size:12px; font-weight:700; }
+  .badge.ok { background:#e8f3ef; } .badge.fail { background:#fbece8; }
+  table { width:100%; border-collapse:collapse; font-size:13.5px; }
+  th, td { text-align:left; padding:8px; border-bottom:1px solid #f0ece4; }
+  td.r, th.r { text-align:right; font-variant-numeric: tabular-nums; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>2026년 귀속 연말정산 엔진 검산</h1>
+  <p class="sub">책 검산 100여 항목 + 파이썬 독립 구현 기준값(무작위 300여 건)을 브라우저에서 그대로 대조합니다. <code>tests/run_tests.py</code>와 같은 스크립트입니다.</p>
+  <div class="card" id="summary">
+    <span class="badge" id="badge">실행 중…</span>
+    <p class="big" id="count">–</p>
+    <p id="note" class="sub" style="margin:0;">잠시만 기다려 주세요.</p>
+  </div>
+  <div class="card" id="failures-card" hidden>
+    <h2 style="font-size:16px;margin:0 0 10px;">실패 항목</h2>
+    <table id="failures"></table>
+  </div>
+  <div class="card">
+    <h2 style="font-size:16px;margin:0 0 10px;">검증 범위</h2>
+    <div class="row"><span>근로소득공제 5구간·한도</span><span>경계값 포함</span></div>
+    <div class="row"><span>누진세율 8구간·산출세액</span><span>경계값 포함</span></div>
+    <div class="row"><span>근로소득세액공제 한도 4구간</span><span>33·70·120백만</span></div>
+    <div class="row"><span>신용카드 25% 문턱·기본/추가 한도</span><span>무작위 45건</span></div>
+    <div class="row"><span>의료비 3% 문턱·700만 한도·난임 30%</span><span>무작위 46건</span></div>
+    <div class="row"><span>월세 8,000만·17%/15%·1,000만 한도</span><span>7건</span></div>
+    <div class="row"><span>고향사랑 10만/40%/15% (지방세 포함)</span><span>11건</span></div>
+    <div class="row"><span>노란우산 4구간·경비율 2.8배</span><span>경계값</span></div>
+    <div class="row"><span>자녀세액공제 9세·2017년생 제외</span><span>경계값</span></div>
+    <div class="row"><span>연말정산 전체 파이프라인</span><span>파이썬 대조 64건</span></div>
+  </div>
+</div>
+
+<script src="../assets/js/tax-engine.js"></script>
+<script src="assertions.js"></script>
+<script>
+(function () {
+  function render(res) {
+    var badge = document.getElementById('badge');
+    var okAll = res.failed === 0;
+    badge.className = 'badge ' + (okAll ? 'ok' : 'fail');
+    badge.textContent = okAll ? '전체 통과' : '실패 ' + res.failed + '건';
+    document.getElementById('count').className = 'big ' + (okAll ? 'ok' : 'fail');
+    document.getElementById('count').textContent = res.passed + ' / ' + res.total;
+    document.getElementById('note').textContent = okAll
+      ? '모든 검산 항목이 기준값과 일치합니다.'
+      : '아래 실패 항목을 확인하세요.';
+    if (!okAll) {
+      var card = document.getElementById('failures-card');
+      card.hidden = false;
+      document.getElementById('failures').innerHTML =
+        '<tr><th>항목</th><th class="r">계산값</th><th class="r">기준값</th></tr>' +
+        res.failures.map(function (f) {
+          return '<tr><td>' + f.label + '</td><td class="r">' + f.got + '</td><td class="r">' + f.want + '</td></tr>';
+        }).join('');
+    }
+  }
+
+  fetch('vectors.json')
+    .then(function (r) { return r.json(); })
+    .then(function (V) {
+      var res = window.runEngineTests(window.TaxEngine, V);
+      window.__TEST_RESULT__ = { total: res.total, passed: res.passed, failed: res.failed,
+        failures: res.failures };
+      render(res);
+    })
+    .catch(function (e) {
+      document.getElementById('badge').textContent = '실행 오류';
+      document.getElementById('note').textContent = '기준값 파일을 불러오지 못했습니다: ' + e.message;
+      window.__TEST_RESULT__ = { error: String(e) };
+    });
+})();
+</script>
+</body>
+</html>
