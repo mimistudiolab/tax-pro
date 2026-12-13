@@ -601,6 +601,7 @@
     });
     html += '</table>';
     html += '<p class="rx-note" style="margin-top:10px;">3.3%로 이미 낸 세금 ' + won(sideWithheld()) + '을 뺀 금액입니다. 업종별 단순·기준경비율과 2.8배 배율 한도를 그대로 적용했습니다.' +
+      (state.sideType === 'business' ? ' 기준경비율의 주요경비는 수입의 10%로 가정했습니다.' : '') +
       (state.sideExpense > 0 ? '' : ' 필요경비를 넣으면 간편장부 방식도 함께 비교합니다.') + '</p>';
 
     /* 배우자 분산 */
